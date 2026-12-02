@@ -44,6 +44,9 @@ import shutil
 import struct
 import subprocess
 import sys
+import tempfile
+import threading
+import time
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -2347,42 +2350,43 @@ def split_unit(root: Path, version: str, source: str, at: str, new: str, keep: s
     `new`'s (src/auto/<unit>.cpp), right after it, with the file's compiler (file_compilers.json) and its flags
     (file_flags.json), /Oy- as the functions moved say (split_flags). `keep`: the matched functions (their symbols).
     Returns each config file changed, with what it held before."""
-    path = root / "config" / version / "functions.json"
-    text = path.read_text(encoding="utf-8")
-    info = json.loads(text)
-    unit = next((u for u in info["units"] if _source(root, u) == source), None)
-    if unit is None:
-        raise ForkError(f"{source} isn't one of the project's source files")
-    m = re.fullmatch(r"src/auto/((?:[A-Za-z0-9_]+/)?[A-Za-z0-9_]+)\.(?:cpp|c)", new)
-    if m is None or unit_module(m.group(1)) != unit_module(unit):
-        folder = f"src/auto/{unit_module(unit)}/" if unit_module(unit) else "src/auto/"
-        raise ForkError(f"{new}: this file's functions are in {folder} (a DLL's files are in a folder of its name): "
-                        f"name it {folder}<name>.cpp (letters, digits, _)")
-    if m.group(1) in info["units"]:
-        raise ForkError(f"{new} exists already: pick another new_name")
-    names = [fn["name"] for fn in info["units"][unit]]
-    if at not in names[1:]:
-        raise ForkError(f"{at} isn't one of {source}'s functions after its first")
-    k = names.index(at)
-    flags = flags_file(root, version)
-    extra = file_flags(root, version)
-    moved = info["units"][unit][k:]
-    wanted = split_flags(root, info, unit, moved, extra.get(source, []), keep) if flags.exists() else []
-    units = {}
-    for u, fns in info["units"].items():
-        units[u] = fns[:k] if u == unit else fns
-        if u == unit:
-            units[m.group(1)] = fns[k:]
-    path.write_text(json.dumps({**info, "units": units}, indent=1), encoding="utf-8")
-    saved = {path: text}
-    compilers = compilers_file(root, version)
-    if source in (own := file_compilers(root, version)):
-        saved[compilers] = compilers.read_text(encoding="utf-8")
-        _write_compilers(compilers, {**own, new: own[source]})
-    if wanted:  # (none: the new file builds with the project's flags, and needs no line)
-        saved[flags] = flags.read_text(encoding="utf-8")
-        _write_compilers(flags, {**extra, new: wanted})
-    return saved
+    with _compiler_config_lock:
+        path = root / "config" / version / "functions.json"
+        text = path.read_text(encoding="utf-8")
+        info = json.loads(text)
+        unit = next((u for u in info["units"] if _source(root, u) == source), None)
+        if unit is None:
+            raise ForkError(f"{source} isn't one of the project's source files")
+        m = re.fullmatch(r"src/auto/((?:[A-Za-z0-9_]+/)?[A-Za-z0-9_]+)\.(?:cpp|c)", new)
+        if m is None or unit_module(m.group(1)) != unit_module(unit):
+            folder = f"src/auto/{unit_module(unit)}/" if unit_module(unit) else "src/auto/"
+            raise ForkError(f"{new}: this file's functions are in {folder} (a DLL's files are in a folder of its name): "
+                            f"name it {folder}<name>.cpp (letters, digits, _)")
+        if m.group(1) in info["units"]:
+            raise ForkError(f"{new} exists already: pick another new_name")
+        names = [fn["name"] for fn in info["units"][unit]]
+        if at not in names[1:]:
+            raise ForkError(f"{at} isn't one of {source}'s functions after its first")
+        k = names.index(at)
+        flags = flags_file(root, version)
+        extra = file_flags(root, version)
+        moved = info["units"][unit][k:]
+        wanted = split_flags(root, info, unit, moved, extra.get(source, []), keep) if flags.exists() else []
+        units = {}
+        for u, fns in info["units"].items():
+            units[u] = fns[:k] if u == unit else fns
+            if u == unit:
+                units[m.group(1)] = fns[k:]
+        path.write_text(json.dumps({**info, "units": units}, indent=1), encoding="utf-8")
+        saved = {path: text}
+        compilers = compilers_file(root, version)
+        if source in (own := file_compilers(root, version)):
+            saved[compilers] = compilers.read_text(encoding="utf-8")
+            _write_compilers(compilers, {**own, new: own[source]})
+        if wanted:  # (none: the new file builds with the project's flags, and needs no line)
+            saved[flags] = flags.read_text(encoding="utf-8")
+            _write_compilers(flags, {**extra, new: wanted})
+        return saved
 
 
 def split_flags(root: Path, info: dict, unit: str, moved: list[dict], flags: list[str],
@@ -2414,6 +2418,9 @@ def split_flags(root: Path, info: dict, unit: str, moved: list[dict], flags: lis
     return [*rest, FRAME_FLAG] if frames else rest
 
 
+_compiler_config_lock = threading.RLock()
+
+
 def compilers_file(root: Path, version: str) -> Path:
     return root / "config" / version / "file_compilers.json"
 
@@ -2427,18 +2434,35 @@ def file_compilers(root: Path, version: str) -> dict[str, str]:
 
 
 def _write_compilers(path: Path, found: dict[str, str]) -> None:
-    tmp = path.with_suffix(".tmp")  # a build reading it meanwhile sees the old map or the new one, never half
-    tmp.write_text(json.dumps(dict(sorted(found.items())), indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    # Each writer owns its temporary file; readers see the old map or the new one, never half.
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=f".{path.name}.", suffix=".tmp", delete=False) as stream:
+            tmp = Path(stream.name)
+            stream.write(json.dumps(dict(sorted(found.items())), indent=2) + "\n")
+        for attempt in range(6):
+            try:
+                tmp.replace(path)
+                break
+            except PermissionError as exc:
+                # Windows readers or antivirus can briefly deny a rename.
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 5:
+                    raise
+                time.sleep(0.05 * 2 ** attempt)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def set_file_compiler(root: Path, version: str, source: str, compiler: str, default: str) -> None:
     """Build `source` with `compiler` ("MSVC/7.1"); the project's own (`default`) needs no line."""
-    found = file_compilers(root, version)
-    found.pop(source, None)
-    if compiler.removeprefix("MSVC/") != default.removeprefix("MSVC/"):
-        found[source] = compiler.removeprefix("MSVC/")
-    _write_compilers(compilers_file(root, version), found)
+    with _compiler_config_lock:
+        found = file_compilers(root, version)
+        found.pop(source, None)
+        if compiler.removeprefix("MSVC/") != default.removeprefix("MSVC/"):
+            found[source] = compiler.removeprefix("MSVC/")
+        _write_compilers(compilers_file(root, version), found)
 
 
 def file_ranges(root: Path, version: str) -> dict[str, list[tuple[int, int]]]:
@@ -2451,17 +2475,18 @@ def file_ranges(root: Path, version: str) -> dict[str, list[tuple[int, int]]]:
 def set_own_compiler(root: Path, manifest: dict, compiler: str, sources: list[str]) -> list[str]:
     """`compiler` ("MSVC/7.1") as the project's own (tools/configure.py's MSVC_VERSION and the manifest's), every
     source file keeping the version it has: the map then names the files built with another."""
-    version, new = manifest["version"], compiler.removeprefix("MSVC/")
-    found = file_compilers(root, version)
-    old = manifest.get("compiler", f"MSVC/{MSVC_DEFAULT}").removeprefix("MSVC/")
-    has = {s: found.get(s, old) for s in sources}
-    path = compilers_file(root, version)
-    _write_compilers(path, {s: v for s, v in has.items() if v != new})
-    cfg = root / "tools" / "configure.py"
-    cfg.write_text(re.sub(r'^MSVC_VERSION = "[^"]*"', f'MSVC_VERSION = "{new}"', cfg.read_text(encoding="utf-8"),
-                          count=1, flags=re.M), encoding="utf-8")
-    (root / ".decomp.wtf.json").write_text(json.dumps({**manifest, "compiler": compiler}, indent=2), encoding="utf-8")
-    return [path.relative_to(root).as_posix(), "tools/configure.py", ".decomp.wtf.json"]
+    with _compiler_config_lock:
+        version, new = manifest["version"], compiler.removeprefix("MSVC/")
+        found = file_compilers(root, version)
+        old = manifest.get("compiler", f"MSVC/{MSVC_DEFAULT}").removeprefix("MSVC/")
+        has = {s: found.get(s, old) for s in sources}
+        path = compilers_file(root, version)
+        _write_compilers(path, {s: v for s, v in has.items() if v != new})
+        cfg = root / "tools" / "configure.py"
+        cfg.write_text(re.sub(r'^MSVC_VERSION = "[^"]*"', f'MSVC_VERSION = "{new}"', cfg.read_text(encoding="utf-8"),
+                              count=1, flags=re.M), encoding="utf-8")
+        (root / ".decomp.wtf.json").write_text(json.dumps({**manifest, "compiler": compiler}, indent=2), encoding="utf-8")
+        return [path.relative_to(root).as_posix(), "tools/configure.py", ".decomp.wtf.json"]
 
 
 # Each source file can be built with more flags than the project's (config/<version>/file_flags.json, which
@@ -2490,11 +2515,12 @@ def file_flags(root: Path, version: str) -> dict[str, list[str]]:
 
 def set_file_flags(root: Path, version: str, source: str, flags: list[str]) -> None:
     """Build `source` with `flags` on top of the project's (none: no line)."""
-    found = file_flags(root, version)
-    found.pop(source, None)
-    if flags:
-        found[source] = list(flags)
-    _write_compilers(flags_file(root, version), found)
+    with _compiler_config_lock:
+        found = file_flags(root, version)
+        found.pop(source, None)
+        if flags:
+            found[source] = list(flags)
+        _write_compilers(flags_file(root, version), found)
 
 
 def keeps_frames(pe: PE, functions: list[Function]) -> bool | None:
@@ -2528,21 +2554,22 @@ def set_frame_flags(root: Path, version: str, keep: set[str] = frozenset()) -> i
     """A project made before decompdecomp read frames gets /Oy- for the files that keep them (frame_flags), except
     `keep`'s (files with matched code: their C matches with the flags they have). Returns how many files got it;
     None without the user's copies of the programs. Each of the game's DLLs is read by itself: it was built apart."""
-    if missing(root, version):
-        return None
-    _, info, pes, functions = _project_functions(root, version)
-    stubs = {fn["addr"] for fns in info["units"].values() for fn in fns if fn.get("generated")}
-    found = file_flags(root, version)
-    wanted = {}
-    for name, pe in pes.items():
-        groups: dict[str, list[Function]] = {}
-        for f in (f for f in functions if unit_module(f.unit) == name):
-            groups.setdefault(f.unit, []).append(f)
-        wanted.update({s: v for s, v in frame_flags(pe, groups, stubs, lambda unit: _source(root, unit)).items()
-                       if s not in keep and s not in found})
-    if wanted:  # (none: no file of it, which a step that changed nothing would leave behind)
-        _write_compilers(flags_file(root, version), {**found, **wanted})
-    return len(wanted)
+    with _compiler_config_lock:
+        if missing(root, version):
+            return None
+        _, info, pes, functions = _project_functions(root, version)
+        stubs = {fn["addr"] for fns in info["units"].values() for fn in fns if fn.get("generated")}
+        found = file_flags(root, version)
+        wanted = {}
+        for name, pe in pes.items():
+            groups: dict[str, list[Function]] = {}
+            for f in (f for f in functions if unit_module(f.unit) == name):
+                groups.setdefault(f.unit, []).append(f)
+            wanted.update({s: v for s, v in frame_flags(pe, groups, stubs, lambda unit: _source(root, unit)).items()
+                           if s not in keep and s not in found})
+        if wanted:  # (none: no file of it, which a step that changed nothing would leave behind)
+            _write_compilers(flags_file(root, version), {**found, **wanted})
+        return len(wanted)
 
 
 # ---------------------------------------------------------------------------------------------------- the project
