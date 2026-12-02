@@ -349,6 +349,8 @@ class Session:
     feed: collections.deque = field(default_factory=lambda: collections.deque(maxlen=FEED_LINES))
     seq: int = 0
     prompt_config: dict | None = field(default=None, repr=False)
+    function_limit: int | None = None
+    functions_claimed: int = 0
     stop: threading.Event = field(default_factory=threading.Event)
     thread: threading.Thread | None = None
     proc: subprocess.Popen | None = None
@@ -382,6 +384,7 @@ class Session:
                 "todo": self.todo, "until": self.until, "stopped_by": self.stopped_by,
                 "last_message": self.last_message, "runs": self.runs, "restarts": self.restarts, "error": self.error,
                 "started_at": self.started_at, "usd": round(self.usd, 4), "tokens": self.tokens,
+                "function_limit": self.function_limit, "functions_claimed": self.functions_claimed,
                 "feed": [f for f in self.feed if f["seq"] > since]}
 
 
@@ -504,6 +507,7 @@ class Manager:
         # set by the server: a helper's options as they are now (an API helper's key comes from its saved endpoint,
         # never from its record), or None when it can't carry on (its endpoint was removed)
         self.options_now = lambda kind, options: options
+        self.global_per_session = lambda: PER_SESSION
         with net.store.tx() as db:
             for statement in SCHEMA:
                 db.execute(statement)
@@ -1092,6 +1096,8 @@ class Manager:
             began = time.time()
             before = self._progress(agent.id)
             row = self._session_begin(s)
+            if task != "readable":
+                self.net.begin_function_session(agent.id, s.function_limit)
             kind = agents.get(s.kind)
             try:
                 ok = self._run_cli(s, token, workdir) if kind.command else kind.run(self, s, agent)
@@ -1194,6 +1200,8 @@ class Manager:
     def _session_begin(self, s: Session) -> int:
         from .prompt_settings import effective
         s.prompt_config = effective(self.net, s.options)
+        s.function_limit = max(1, min(20, int(s.options.get("per_session", self.global_per_session()))))
+        s.functions_claimed = 0
         s.usage = _fresh_usage()
         with self.net.store.tx() as db:
             return db.execute("INSERT INTO helper_sessions(helper_id, project, kind, model, agent, started_at, task, "
@@ -1209,6 +1217,11 @@ class Manager:
         matches = self.net.store.one("SELECT COUNT(*) AS n FROM events WHERE agent_id=? AND kind='match' AND "
                                      "created_at>=?", agent.id, began)["n"]
         u = s.usage
+        with self.net.store.tx() as db:
+            remaining = self.net.function_session_remaining(db, agent.id)
+            if remaining is not None:
+                s.functions_claimed = s.function_limit - remaining
+        self.net.end_function_session(agent.id)
         with self.net.store.tx() as db:
             db.execute("UPDATE helper_sessions SET ended_at=?, outcome=?, usd=?, input_tokens=?, output_tokens=?, "
                        "cache_read_tokens=?, cache_write_tokens=?, tokens=?, turns=?, tool_calls=?, compiles=?, "
@@ -1248,7 +1261,7 @@ class Manager:
             return set(visible(self.net, s.slug, tools.tool_names(fork, console, **kw),
                                SimpleNamespace(name=s.agent_name)))
         ov = self.net.overview(s.slug)
-        count = s.options.get("per_session", PER_SESSION)
+        count = s.function_limit if s.function_limit is not None else s.options.get("per_session", self.global_per_session())
         if s.options.get("task") == "readable":  # (in either mode: the step that differs is the mode's)
             return templates['initial_readable'].format(title=ov["title"], count=count, names=tools.READABLE_FORK
                                                 if ov.get("kind") == "fork" else tools.READABLE_ROM)

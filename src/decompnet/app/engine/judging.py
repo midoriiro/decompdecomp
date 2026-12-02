@@ -99,12 +99,18 @@ class JudgeMixin:
         now = time.time()
         with self.store.tx() as db:
             self._expire_claims(db)
+            remaining = self.function_session_remaining(db, agent.id)
+            if remaining is not None:
+                n = min(n, remaining)
+            if n <= 0:
+                return []
             rows = db.execute(
                 "SELECT f.* FROM functions f WHERE f.project_id=? AND f.status='open' AND f.boost >= 0 AND f.n_insns <= ? "
                 f"AND f.abandons = 0 AND f.unit=? AND f.id NOT IN (SELECT function_id FROM claims) AND f.id NOT IN ({WAITING}) "
                 "ORDER BY ABS(COALESCE(f.vram, 0) - ?), f.id LIMIT ?",
                 (proj["id"], BATCH_INSNS, first["unit"], first["vram"] or 0, n)).fetchall()
             for r in rows:
+                self.reserve_session_function(db, agent.id, r["id"])
                 db.execute("INSERT INTO claims VALUES(?,?,?,?)", (r["id"], agent.id, now, now + self.claim_ttl))
                 self._event(db, proj["id"], agent.id, "claim", r["name"])
         return rows

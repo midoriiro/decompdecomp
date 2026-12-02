@@ -456,11 +456,43 @@ class Network:
     def __init__(self, db_path: str | Path, claim_ttl: int = CLAIM_TTL):
         self.store = Store(db_path)
         self.claim_ttl = claim_ttl
+        # Connection-local tables participate in the same transactions as claims.
+        with self.store.tx() as db:
+            db.execute("CREATE TEMP TABLE session_quotas(agent_id INTEGER PRIMARY KEY, quota INTEGER NOT NULL)")
+            db.execute("CREATE TEMP TABLE session_functions(agent_id INTEGER, function_id INTEGER, "
+                       "PRIMARY KEY(agent_id, function_id))")
         self._pool = ThreadPoolExecutor(max_workers=8)
         # (agent id, function id) -> its last compile's diff rows and their legend, for last_diff
         self._last_diffs: dict[tuple[int, int], tuple[list, str]] = {}
         self._generation: dict[int, int] = {}  # project id -> changes compiles depend on (bump_generation)
         self._compiled: OrderedDict[str, dict] = OrderedDict()  # compile_key -> result, for repeat_of
+
+    def begin_function_session(self, agent_id: int, quota: int) -> None:
+        with self.store.tx() as db:
+            db.execute("DELETE FROM session_functions WHERE agent_id=?", (agent_id,))
+            db.execute("INSERT OR REPLACE INTO session_quotas VALUES(?,?)", (agent_id, quota))
+            # A carried claim consumes a slot in the new context too.
+            db.execute("INSERT INTO session_functions SELECT agent_id,function_id FROM claims WHERE agent_id=?",
+                       (agent_id,))
+
+    def end_function_session(self, agent_id: int) -> None:
+        with self.store.tx() as db:
+            db.execute("DELETE FROM session_quotas WHERE agent_id=?", (agent_id,))
+            db.execute("DELETE FROM session_functions WHERE agent_id=?", (agent_id,))
+
+    def function_session_remaining(self, db, agent_id: int) -> int | None:
+        row = db.execute("SELECT quota-(SELECT COUNT(*) FROM session_functions WHERE agent_id=?) "
+                         "FROM session_quotas WHERE agent_id=?", (agent_id, agent_id)).fetchone()
+        return max(0, row[0]) if row is not None else None
+
+    def reserve_session_function(self, db, agent_id: int, function_id: int) -> None:
+        remaining = self.function_session_remaining(db, agent_id)
+        if remaining is None or db.execute("SELECT 1 FROM session_functions WHERE agent_id=? AND function_id=?",
+                                           (agent_id, function_id)).fetchone():
+            return
+        if remaining == 0:
+            raise NetworkError("Session function quota reached. Finish held functions, then end this session.")
+        db.execute("INSERT INTO session_functions VALUES(?,?)", (agent_id, function_id))
 
     # ------------------------------------------------------------------ agents
 
@@ -814,6 +846,7 @@ class Network:
                 if other is not None:
                     raise NetworkError(f"{fn['name']} is claimed by {self._agent_name(other['agent_id'])} "
                                        f"for another {int(other['expires_at'] - now) // 60} min")
+                self.reserve_session_function(db, agent.id, fn["id"])
                 db.execute("INSERT INTO claims VALUES(?,?,?,?)", (fn["id"], agent.id, now, now + self.claim_ttl))
                 self._event(db, fn["project_id"], agent.id, "claim", fn["name"])
             else:
@@ -856,6 +889,7 @@ class Network:
                     fn = db.execute(query, args | {"weak": False}).fetchone()
                 if fn is None:
                     return None
+                self.reserve_session_function(db, agent.id, fn["id"])
                 db.execute("INSERT INTO claims VALUES(?,?,?,?)", (fn["id"], agent.id, now, now + self.claim_ttl))
                 self._event(db, fn["project_id"], agent.id, "claim", fn["name"])
             # a wait that's over has had its turn at the front once it's claimed
@@ -1141,6 +1175,7 @@ class Network:
                     held = db.execute("SELECT 1 FROM claims WHERE agent_id=?", (agent.id,)).fetchone()
                     if held:
                         raise NetworkError("you hold another claim; release it before working on a different function")
+                    self.reserve_session_function(db, agent.id, fn["id"])
                     db.execute("INSERT INTO claims VALUES(?,?,?,?)", (fn["id"], agent.id, now, now + self.claim_ttl))
                     self._event(db, fn["project_id"], agent.id, "claim", fn["name"])
                 elif claim["agent_id"] != agent.id:

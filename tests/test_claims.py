@@ -733,3 +733,21 @@ def test_a_starred_function_on_a_fork_is_handed_out_first(tmp_path):
     net.set_priority("game", "big", True)
     agent, _ = net.local_agent("a0")
     assert net.claim_row(agent, "game", None, "easiest")["name"] == "big"
+
+
+def test_session_function_quota_caps_batch_and_resets(tmp_path, monkeypatch):
+    net, _ = _game(tmp_path, [(name, 4, "open") for name in ("a", "b", "c", "d")])
+    agent, _ = net.local_agent("codex-quota-1")
+    monkeypatch.setattr(net, "_brief", lambda fn, agent, header: f"{header}: {fn['name']}")
+    net.begin_function_session(agent.id, 1)
+    net.claim_many(agent, "game", 4)
+    assert len(net.store.all("SELECT * FROM claims WHERE agent_id=?", agent.id)) == 1
+    held = _held(net, agent)
+    with net.store.tx() as db:
+        db.execute("DELETE FROM claims WHERE agent_id=?", (agent.id,))
+    with pytest.raises(network.NetworkError, match="quota reached"):
+        net.claim_row(agent, "game", "d" if held != "d" else "c")
+    net.end_function_session(agent.id)
+    net.begin_function_session(agent.id, 2)
+    net.claim_many(agent, "game", 4)
+    assert len(net.store.all("SELECT * FROM claims WHERE agent_id=?", agent.id)) == 2

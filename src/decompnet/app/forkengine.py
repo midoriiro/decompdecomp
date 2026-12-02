@@ -3128,6 +3128,7 @@ class ForkEngine:
             self.net._expire_claims(db)
             if fn["status"] != "open" or db.execute("SELECT 1 FROM claims WHERE function_id=?", (fn["id"],)).fetchone():
                 return None
+            self.net.reserve_session_function(db, agent.id, fn["id"])
             db.execute("INSERT INTO claims VALUES(?,?,?,?)", (fn["id"], agent.id, now, now + 300))
         return fn["id"]
 
@@ -3247,6 +3248,7 @@ class ForkEngine:
                     raise NetworkError(f"{fn['name']} is claimed by {self.net._agent_name(claim['agent_id'])}")
                 now = time.time()
                 if claim is None and fn["status"] != "matched":
+                    self.net.reserve_session_function(db, agent.id, fn["id"])
                     db.execute("INSERT INTO claims VALUES(?,?,?,?)",
                                (fn["id"], agent.id, now, now + self.net.claim_ttl))
                 elif claim is not None:
