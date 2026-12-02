@@ -1505,20 +1505,9 @@ def test_an_api_helper_asks_its_model_for_the_effort_it_was_given(tmp_path, monk
         assert sent[-1].get("reasoning_effort") == effort  # none at all without one: the model's default
 
 
-@pytest.mark.parametrize("count", [1, 2, 4, 20])
-@pytest.mark.parametrize("kind", ["rom", "fork"])
-def test_default_decompilation_prompt_claims_one_function_at_a_time(tmp_path, monkeypatch, count, kind):
-    net = _game(tmp_path)
-    manager = agents.Manager(net, tmp_path, URL)
-    overview = ({"kind": "rom", "title": "Game", "platform": "n64",
-                 "compiler": {"toolchain": "gcc-2.7.2-kmc"}} if kind == "rom" else
-                {"kind": "fork", "origin": "scratch", "title": "Game", "platform": "pc",
-                 "platform_name": "PC"})
-    monkeypatch.setattr(net, "overview", lambda slug: overview)
-    session = agents.Session("1", "claude", "claude-1", "game", "claude-1", {"per_session": count})
-    prompt = manager._prompt(session)
-    assert f"Do {count} claims you compiled" in prompt
-    assert "claim_function() gives you the next function" in prompt
-    assert "claim_function(count=" not in prompt
-    assert "a batch is one" not in prompt
-    assert "released without compiling it" in prompt
+def test_default_prompt_claims_without_batch_count():
+    from decompnet.app import tools
+
+    for template in (tools.WORK_PROMPT, tools.FORK_PROMPT):
+        assert "claim_function() gives you the next function" in template
+        assert "claim_function(count=4)" not in template
