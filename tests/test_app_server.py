@@ -379,8 +379,24 @@ def test_helpers_started_to_polish_matched_code_get_that_task(tmp_path, monkeypa
         "kind": "claude", "slug": "game", "options": {"model": "opus", "task": "readable", "base_url": "http://x"}})
     assert r.status_code == 200, r.text
     assert started == [{"model": "opus", "task": "readable"}]
+
+
+def test_functions_per_session_inherits_global_setting_unless_overridden(tmp_path, monkeypatch):
+    from .test_loading import tiny_game
+
+    net = RomNetwork(tmp_path / "decomp.db", tmp_path)
+    tiny_game(net)
+    mcp, manager, security, _ = build(net, tmp_path, PORT, SECRET)
+    started = []
+    monkeypatch.setattr(manager, "start", lambda kind, slug, count=1, options=None: started.append(options) or ["1"])
+    client = TestClient(mcp.streamable_http_app(transport_security=security, host="127.0.0.1"),
+                        base_url=f"http://127.0.0.1:{PORT}", headers=WINDOW)
     assert client.post("/api/settings", headers={"X-Decomp": "1"}, json={"per_session": 4}).status_code == 200
     assert manager.global_per_session() == 4
+    r = client.post("/api/agents/start", headers={"X-Decomp": "1"}, json={
+        "kind": "claude", "slug": "game", "options": {"model": "opus"}})
+    assert r.status_code == 200, r.text
+    assert started[-1] == {"model": "opus"}
     r = client.post("/api/agents/start", headers={"X-Decomp": "1"}, json={
         "kind": "claude", "slug": "game", "options": {"model": "opus", "per_session": 2}})
     assert r.status_code == 200, r.text
