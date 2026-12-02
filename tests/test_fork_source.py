@@ -5,7 +5,7 @@ the guide and the prompt now say so up front, and the refusal says exactly that.
 import pytest
 
 from decompnet.app import tools
-from decompnet.app.forkengine import _around
+from decompnet.app.forkengine import ForkEngine, _around
 from decompnet.network import NetworkError
 
 
@@ -33,3 +33,20 @@ def test_the_guide_and_prompt_say_helpers_go_in_with_edit_file():
     assert "never inside the compile_and_diff source" in guide and "`edit_file`" in guide
     prompt = " ".join(tools.FORK_PROMPT.split())
     assert "never inside compile_and_diff's source" in prompt
+
+
+@pytest.mark.parametrize("symbol", ["_func_0042EE80@4", "@func_0042EED0@8"])
+def test_x86_address_symbol_accepts_underscored_source_name(symbol):
+    plain = symbol[1:].split("@", 1)[0]
+    names = ForkEngine._names({"symbol": symbol}, {"name": symbol})
+    assert plain in names
+    assert "_" + plain in names
+    for name in (plain, "_" + plain):
+        source = f"int {name}(int x) {{ return x; }}"
+        hit, span = ForkEngine._find(None, source, names)
+        assert hit == name and span is not None
+
+
+def test_named_stdcall_symbol_does_not_gain_underscored_alias():
+    names = ForkEngine._names({"symbol": "_named@4"}, {"name": "_named@4"})
+    assert "named" in names and "_named" not in names
