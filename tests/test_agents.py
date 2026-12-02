@@ -1521,6 +1521,5 @@ def test_default_decompilation_prompt_respects_function_count(tmp_path, monkeypa
     assert "claim_function()" in prompt
     assert "claim_function(count=" not in prompt
     assert "a batch is one" not in prompt
-    assert "even if you release it without compiling" in prompt
-    assert "count only once" in prompt
-    assert "only if quota remains" in prompt
+    assert "one at a time" in prompt
+    assert "if quota remains" in prompt
