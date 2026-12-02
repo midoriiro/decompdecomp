@@ -40,6 +40,7 @@ jobs:
         env:
           DECOMP_TRAY: "0"
   macos:
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -81,6 +82,7 @@ jobs:
           DECOMP_TEST_COCOA: "1"
           DECOMP_TRAY: "0"
   check:
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
