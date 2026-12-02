@@ -349,7 +349,7 @@ class Session:
     feed: collections.deque = field(default_factory=lambda: collections.deque(maxlen=FEED_LINES))
     seq: int = 0
     prompt_config: dict | None = field(default=None, repr=False)
-    session_per_session: int | None = field(default=None, repr=False)
+    functions_per_session: int | None = field(default=None, repr=False)
     stop: threading.Event = field(default_factory=threading.Event)
     thread: threading.Thread | None = None
     proc: subprocess.Popen | None = None
@@ -1196,7 +1196,7 @@ class Manager:
     def _session_begin(self, s: Session) -> int:
         from .prompt_settings import effective
         s.prompt_config = effective(self.net, s.options)
-        s.session_per_session = s.options["per_session"] if "per_session" in s.options else self.global_per_session()
+        s.functions_per_session = s.options["per_session"] if "per_session" in s.options else self.global_per_session()
         s.usage = _fresh_usage()
         with self.net.store.tx() as db:
             return db.execute("INSERT INTO helper_sessions(helper_id, project, kind, model, agent, started_at, task, "
@@ -1251,7 +1251,7 @@ class Manager:
             return set(visible(self.net, s.slug, tools.tool_names(fork, console, **kw),
                                SimpleNamespace(name=s.agent_name)))
         ov = self.net.overview(s.slug)
-        count = s.session_per_session
+        count = s.functions_per_session
         if count is None:
             count = s.options["per_session"] if "per_session" in s.options else self.global_per_session()
         if s.options.get("task") == "readable":  # (in either mode: the step that differs is the mode's)
