@@ -52,8 +52,7 @@ gets its full compile budget is how they match. Nobody answers during a session:
 request", just take them. (claim_function's count is something else: how many small neighbours may come along in
 one claim; one function back is normal.)
 
-1. claim_function(count=4) gives you the next function, and when it's small, its neighbours with it (small
-   functions mostly match on the first try): assembly, location, calls, data it uses, the likely layouts of the
+1. claim_function() gives you the next function: assembly, location, calls, data it uses, the likely layouts of the
    structs it's handed, the best previous attempt and notes (start from those!), a
    machine draft (m2c), and identical matched code if any. The machine draft's control flow and arithmetic are
    usually right, its types and names usually wrong: start from it and fix those. redraft(function, context)
@@ -138,8 +137,7 @@ left is hard, and a claim that gets its full compile budget is how they match. N
 stop to offer more claims "on request", just take them. (claim_function's count is something else: how many small
 neighbours may come along in one claim; one function back is normal.)
 
-1. claim_function(count=4) gives you the next function, and when it's small, its neighbours in the same
-   file (small functions mostly match on the first try): target assembly, the current diff, its source
+1. claim_function() gives you the next function: target assembly, the current diff, its source
    file, the best previous attempt and notes (start from those!), functions already matched in that file,
    and identical matched code elsewhere if there is any.
 2. The brief usually has what you need. When it doesn't: read_file on the source file and its headers,

@@ -1503,3 +1503,11 @@ def test_an_api_helper_asks_its_model_for_the_effort_it_was_given(tmp_path, monk
         s.stop = Quick()
         m._run(s)
         assert sent[-1].get("reasoning_effort") == effort  # none at all without one: the model's default
+
+
+def test_default_prompt_claims_without_batch_count():
+    from decompnet.app import tools
+
+    for template in (tools.WORK_PROMPT, tools.FORK_PROMPT):
+        assert "claim_function() gives you the next function" in template
+        assert "claim_function(count=4)" not in template
