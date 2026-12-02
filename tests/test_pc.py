@@ -4418,3 +4418,62 @@ def test_a_64_bit_game_reaches_the_users_own_x64_copy(tmp_path, monkeypatch):
     # can (installed is True because built.own is found). Before the fix, a 64-bit game got own=None here too.
     rows = scratch_pe.program_compilers(data)
     assert rows and all(installed for *_, installed in rows)
+
+
+def test_compiler_map_retries_windows_sharing_violation(tmp_path, monkeypatch):
+    path = tmp_path / "file_compilers.json"
+    path.write_text('{"old": "6.0"}', encoding="utf-8")
+    original_replace = Path.replace
+    attempts = []
+
+    def replace_once(source, target):
+        attempts.append(source)
+        if len(attempts) == 1:
+            error = PermissionError("sharing violation")
+            error.winerror = 32
+            raise error
+        return original_replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", replace_once)
+    monkeypatch.setattr(scratch_pe.time, "sleep", lambda _: None)
+    scratch_pe._write_compilers(path, {"new": "7.1"})
+    assert len(attempts) == 2
+    assert json.loads(path.read_text(encoding="utf-8")) == {"new": "7.1"}
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_compiler_map_failed_replace_preserves_original(tmp_path, monkeypatch):
+    path = tmp_path / "file_compilers.json"
+    path.write_text('{"old": "6.0"}', encoding="utf-8")
+    attempts = []
+
+    def deny(source, target):
+        attempts.append(source)
+        error = PermissionError("access denied")
+        error.winerror = 5
+        raise error
+
+    monkeypatch.setattr(Path, "replace", deny)
+    monkeypatch.setattr(scratch_pe.time, "sleep", lambda _: None)
+    with pytest.raises(PermissionError):
+        scratch_pe._write_compilers(path, {"new": "7.1"})
+    assert len(attempts) == 6
+    assert json.loads(path.read_text(encoding="utf-8")) == {"old": "6.0"}
+    assert list(tmp_path.iterdir()) == [path]
+
+
+def test_concurrent_compiler_map_updates_keep_all_entries(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    version = "test"
+    path = scratch_pe.compilers_file(tmp_path, version)
+    path.parent.mkdir(parents=True)
+    path.write_text("{}", encoding="utf-8")
+
+    def update(index):
+        scratch_pe.set_file_compiler(tmp_path, version, f"src/{index}.cpp", "MSVC/7.1", "MSVC/6.0")
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(update, range(32)))
+    assert scratch_pe.file_compilers(tmp_path, version) == {f"src/{i}.cpp": "7.1" for i in range(32)}
+    assert list(path.parent.iterdir()) == [path]
