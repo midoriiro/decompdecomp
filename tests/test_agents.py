@@ -906,7 +906,7 @@ def test_the_prompt_gives_the_compile_budget_the_guide_gives(tmp_path, monkeypat
     monkeypatch.setattr(net, "overview", lambda slug: {"kind": "rom", "title": "Game", "platform": "n64",
                                                       "compiler": {"toolchain": "gcc-2.7.2-kmc"}})
     s = agents.Session("1", "claude", "claude-1", "game", "claude-1", {})
-    assert network.stall_budget_text() in m._prompt(s) and "8 distinct functions" in m._prompt(s)
+    assert network.stall_budget_text() in m._prompt(s) and "8 claims" in m._prompt(s)
 
 
 def test_the_prompt_only_names_the_tools_the_projects_console_offers(tmp_path, monkeypatch):
@@ -1507,7 +1507,7 @@ def test_an_api_helper_asks_its_model_for_the_effort_it_was_given(tmp_path, monk
 
 @pytest.mark.parametrize("count", [1, 2, 4, 20])
 @pytest.mark.parametrize("kind", ["rom", "fork"])
-def test_default_decompilation_prompt_respects_function_count(tmp_path, monkeypatch, count, kind):
+def test_default_decompilation_prompt_claims_one_function_at_a_time(tmp_path, monkeypatch, count, kind):
     net = _game(tmp_path)
     manager = agents.Manager(net, tmp_path, URL)
     overview = ({"kind": "rom", "title": "Game", "platform": "n64",
@@ -1517,9 +1517,8 @@ def test_default_decompilation_prompt_respects_function_count(tmp_path, monkeypa
     monkeypatch.setattr(net, "overview", lambda slug: overview)
     session = agents.Session("1", "claude", "claude-1", "game", "claude-1", {"per_session": count})
     prompt = manager._prompt(session)
-    assert f"at most {count} distinct functions" in prompt
-    assert "claim_function()" in prompt
+    assert f"Do {count} claims you compiled" in prompt
+    assert "claim_function() gives you the next function" in prompt
     assert "claim_function(count=" not in prompt
     assert "a batch is one" not in prompt
-    assert "one at a time" in prompt
-    assert "if quota remains" in prompt
+    assert "released without compiling it" in prompt
