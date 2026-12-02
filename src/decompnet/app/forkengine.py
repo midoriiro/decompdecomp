@@ -2322,6 +2322,10 @@ class ForkEngine:
             # a class named after the function, and its destructor (func_004D9DD0::~func_004D9DD0): a PC game's
             # build pairs it by the address in its name; its constructor is func_004D9DD0::func_004D9DD0 already
             out.append(f"{out[-1]}::~{out[-1]}")
+        # Address-based x86 names may retain the leading underscore in source.
+        symbol = meta.get("symbol") or ""
+        if re.fullmatch(r"[_@]func_[0-9A-Fa-f]{8}@\d+", symbol):
+            out.append("_" + symbol[1:].split("@", 1)[0])
         return list(dict.fromkeys(out))
 
     def _find(self, text: str, names: list[str]):
@@ -3147,7 +3151,8 @@ class ForkEngine:
         the file, the file before)."""
         _, span = self._find(source, names)
         if span is None:
-            raise NetworkError(f"send the complete definition of {names[0]} (with its body)")
+            raise NetworkError(f"send the complete definition of {names[0]} (with its body); "
+                               f"accepted names: {', '.join(names)}")
         # with the comment right above it (what it does, from polishing): the file kept the definition only
         # Polishing's only: a twin's note or a decompiling agent's scratch comment replaced a forked decomp's own
         # doc comments, and piled up in its files
@@ -3226,7 +3231,8 @@ class ForkEngine:
                 names = [structor, *names, *([given] if given else [])]
                 _, span = self._find(source, names)
         if span is None:
-            raise NetworkError(f"send the complete definition of {names[0]} (with its body)")
+            raise NetworkError(f"send the complete definition of {names[0]} (with its body); "
+                               f"accepted names: {', '.join(names)}")
         unit = fp.unit(fn["unit"])
         if not unit.source:
             raise NetworkError(f"unit {unit.name} has no source file, so there's nowhere to write it")
