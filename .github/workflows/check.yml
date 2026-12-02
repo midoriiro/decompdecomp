@@ -1,9 +1,5 @@
-# Every push to main and every pull request: ruff, then the tests. The free compilers N64, PS1, PS2, PS4 and PSP games are built
-# with are installed (pinned and checked, by decompdecomp's own installer, and cached), so the consoles' conformance
-# tests (tests/test_consoles.py) really run here on those consoles' demo games. The proprietary compilers
-# (CodeWarrior, Visual C++, IDO) can't be: the tests that need them skip, and say why. Ghidra is installed on every
-# system (on a Mac it builds its decompiler), so the calling conventions PC imports take from it are checked on each
-# (tests/test_ghidra.py): a Mac's Ghidra had no decompiler, and its imports named every __fastcall function wrong.
+# On every push to main and every pull request, the Windows job runs ruff and
+# the regression tests. The macOS and Linux jobs are retained but disabled.
 name: check
 
 on:
@@ -40,6 +36,7 @@ jobs:
         env:
           DECOMP_TRAY: "0"
   macos:
+    # Keep the macOS matrix configured, but do not schedule it.
     if: ${{ false }}
     strategy:
       fail-fast: false
@@ -82,6 +79,7 @@ jobs:
           DECOMP_TEST_COCOA: "1"
           DECOMP_TRAY: "0"
   check:
+    # Keep the Linux job configured, but do not schedule it.
     if: ${{ false }}
     runs-on: ubuntu-24.04
     steps:
