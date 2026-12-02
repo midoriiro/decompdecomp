@@ -156,7 +156,6 @@ def register(app: App) -> None:
         if given.get("multiple_models") and not requested_models:
             return fail(ValueError("choose at least one model"))
         options = {k: v for k, v in given.items() if k in ("model", "per_session", "task", "endpoints")}  # task: "readable" polishes
-        options.setdefault("per_session", settings.data.get("per_session", agents.PER_SESSION))
         count = max(1, min(int(data.get("count", 1)), agents.MAX_AT_ONCE))
         total = (len(requested_models) if requested_models else 1) * count
         if total > agents.MAX_PER_START:

@@ -378,7 +378,13 @@ def test_helpers_started_to_polish_matched_code_get_that_task(tmp_path, monkeypa
     r = client.post("/api/agents/start", headers={"X-Decomp": "1"}, json={
         "kind": "claude", "slug": "game", "options": {"model": "opus", "task": "readable", "base_url": "http://x"}})
     assert r.status_code == 200, r.text
-    assert started == [{"model": "opus", "task": "readable", "per_session": agents.PER_SESSION}]
+    assert started == [{"model": "opus", "task": "readable"}]
+    assert client.post("/api/settings", headers={"X-Decomp": "1"}, json={"per_session": 4}).status_code == 200
+    assert manager.global_per_session() == 4
+    r = client.post("/api/agents/start", headers={"X-Decomp": "1"}, json={
+        "kind": "claude", "slug": "game", "options": {"model": "opus", "per_session": 2}})
+    assert r.status_code == 200, r.text
+    assert started[-1] == {"model": "opus", "per_session": 2}
 
 
 def test_remove_paused_removes_only_paused_helpers_on_the_project(app, monkeypatch):
@@ -430,7 +436,7 @@ def test_selected_models_start_only_the_chosen_models_within_the_helper_limit(tm
     assert many_models.status_code == 200, many_models.text
     assert many_models.json()["started"] == [f"{model}#high-{i}" for model in ("sonnet", "opus", "haiku") for i in range(4)]
     assert started == [
-        ("claude", "game", 4, {"model": f"{model}#high", "effort": "high", "per_session": agents.PER_SESSION})
+        ("claude", "game", 4, {"model": f"{model}#high", "effort": "high"})
         for model in ("sonnet", "opus", "haiku")
     ]
     started.clear()
@@ -449,7 +455,7 @@ def test_selected_models_start_only_the_chosen_models_within_the_helper_limit(tm
     assert response.status_code == 200, response.text
     assert response.json()["started"] == [f"{model}#high-{i}" for model in ("sonnet", "haiku") for i in range(2)]
     assert started == [
-        ("claude", "game", 2, {"model": f"{model}#high", "effort": "high", "per_session": agents.PER_SESSION})
+        ("claude", "game", 2, {"model": f"{model}#high", "effort": "high"})
         for model in ("sonnet", "haiku")
     ]
     saved = json.loads((tmp_path / "settings.json").read_text())["launcher"]
@@ -488,7 +494,7 @@ def test_one_start_refuses_more_than_24_helpers_and_allows_exactly_24(tmp_path, 
     assert exactly.status_code == 200, exactly.text
     assert exactly.json()["started"] == [f"{name}-{i}" for name in names[:6] for i in range(4)]
     assert started == [
-        ("claude", "game", 4, {"model": name, "per_session": agents.PER_SESSION}) for name in names[:6]
+        ("claude", "game", 4, {"model": name}) for name in names[:6]
     ]
 
 

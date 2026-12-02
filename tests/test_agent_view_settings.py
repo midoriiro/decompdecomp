@@ -171,3 +171,26 @@ def test_the_prompt_leaves_out_a_tool_this_helper_has_turned_off(tmp_path, monke
     assert tools.WORK_STRUCTS in manager._prompt(session)
     manager.set_tool(session.id, 'guess_struct', False)
     assert tools.WORK_STRUCTS not in manager._prompt(session)
+
+
+@pytest.mark.parametrize("options, expected", [({}, (2, 4)), ({"per_session": 3}, (3, 3))])
+def test_function_count_is_resolved_at_each_session_start(tmp_path, monkeypatch, options, expected):
+    net, _ = _game(tmp_path, [('f', 10, 'open')])
+    manager = Manager(net, tmp_path, 'http://localhost/mcp')
+    settings = {'per_session': 2}
+    manager.global_per_session = lambda: settings['per_session']
+    monkeypatch.setattr(net, 'overview', lambda _: {
+        'title': 'Synthetic game', 'kind': 'rom', 'platform': 'n64',
+        'compiler': {'toolchain': 'gcc-2.7.2-kmc'},
+    })
+    prompt_settings.save_global(net, {'initial_rom': '{count}'})
+    session = manager._record('game', 'codex', 'reader', 'Reader', options)
+    manager._session_begin(session)
+    assert manager._prompt(session) == str(expected[0])
+    settings['per_session'] = 4
+    assert manager._prompt(session) == str(expected[0])
+    manager._session_begin(session)
+    assert manager._prompt(session) == str(expected[1])
+    assert session.options == options
+    row = net.store.one('SELECT options FROM helpers WHERE id=?', session.id)
+    assert json.loads(row['options']) == options

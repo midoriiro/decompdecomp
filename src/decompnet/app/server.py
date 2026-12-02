@@ -147,6 +147,7 @@ def build(net: RomNetwork, home: Path, port: int, secret: str, pair: sessions.Se
             now["model"] = str(options["picked_model"])
         return now
     manager.options_now = options_now
+    manager.global_per_session = lambda: settings.data.get("per_session", agents.PER_SESSION)
     manager.resume()  # helpers that were working when the app last stopped carry on (their records say which)
 
     mcp = tools.build_mcp(net, agent_of)
