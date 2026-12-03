@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**386 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**392 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -64,7 +64,7 @@ Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS 
 - [ ] IMP-28 — Detect and remove missing-project records
 - [ ] IMP-29 — Notice for migration of old MCP configurations
 
-## 3. Projects, progress and maps (24)
+## 3. Projects, progress and maps (27)
 
 Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -92,8 +92,11 @@ Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/s
 - [ ] PRJ-22 — Incrementally update map after compile attempts
 - [ ] PRJ-23 — Refresh map colors on theme change
 - [ ] PRJ-24 — Handle missing project directory
+- [ ] PRJ-25 — Display active function claim cards with score sparkline, attempts and reading duration
+- [ ] PRJ-26 — Display compiler-map legend counts and inferred compiler mismatch rings
+- [ ] PRJ-27 — Display hourly pace chart and conditional remaining-time estimate
 
-## 4. Functions and code inspector (35)
+## 4. Functions and code inspector (38)
 
 Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -132,6 +135,9 @@ Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`
 - [ ] FNC-33 — View notes
 - [ ] FNC-34 — Add notes
 - [ ] FNC-35 — Refresh function information while agents work
+- [ ] FNC-36 — Sort function table by each sortable column and reverse direction
+- [ ] FNC-37 — Display last improved and last checked separately, including exact timestamp tooltips
+- [ ] FNC-38 — Refresh relative function dates without replacing rows
 
 ## 5. Deep Permuter (11)
 

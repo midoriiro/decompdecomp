@@ -1,24 +1,38 @@
 # Project — Settings
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html:382–479; js/steering.js:380 onward; js/compiler-groups.js.
 
-## Source anchors
+## Compiler panel
 
-index.html:382–479; js/steering.js; js/compiler-groups.js
+compilerPanel visible only if project exposes compilers. compilerState, compilerAnswer (default profile disclosure and function links), compilerParts, compilerWaiting. Profile groups and range verification details preserve disclosure state within project.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): CMP, PST. Exact IDs to be mapped during detailed review.
+- compilerViewControls when ranges exist: Group by Compiler + arguments / Compiler family / Address ranges; Sort Most ranges / Verification status / Address ascending / Address descending / Compiler name.
+- Profile and range entries: compiler, arguments, address ranges, function links/counts, verification status/details, previous configurations, Remove range, Revert. Removal that invalidates matches can require native confirmation; reopen affected functions retaining best C. Error feedback and busy state.
+- Per-profile action menu (where available): Compare all matches with default, Test this profile as default, Replace default with this profile, Test all non-matches. Inline comparison status, progress and Stop; separate [COMPILER_PROFILE_TEST](COMPILER_PROFILE_TEST.md) dialog.
+- compilerWaiting: suggestions with Use/Not now actions; autoAdjustRow/autoAdjust: apply proven compiler changes automatically, revert checkbox on request failure.
 
-## Initial scope
+## Find better compiler settings
 
-Compiler profiles and grouping/sorting, comparison controls and progress, manual compiler/range settings, scope, project information, reimport, saves, removal. Audit all settings and dynamic controls.
+installedCompilerTest disclosure (hidden for forks), compilerRunState. Local saved-C tests, no AI tokens.
+- compilerFlagsOnly and compilerUsedProfilesOnly mutually exclusive; compilerRetest optional; compilerAutoApply checked by default. compilerTestScope summarizes selection.
+- testInstalledCompilers start/stop control; compilerTestError and busy/finished states.
+- compilerProgress: eligibility scan and queue progress, current function, tested settings progress, saved match and best tested, finished/improved/exact counters linking to [COMPILER_RESULTS](COMPILER_RESULTS.md), profile text. Preserve partial vs exact results and auto-apply semantics.
 
-## Detailed review checklist
+## Evidence and manual changes
 
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+- compilerHow / compilerEvidence: explanatory text, alternate compiler evidence, checks/status/reasons/ranges, Check again now (disabled while checking).
+- Change the compiler yourself disclosure: setTcWhat, setTc, setFlagsRow/setFlags, setRanges (optional address ranges), setTcSave, setTcReset (Default flags), setTcLog. Full project and range changes differ; job progress/error, save disabled during request. Flags/reset/auto-adjust/evidence hidden for forks.
+
+## Other panels
+
+| Panel | Anchors | Contents / variants |
+| --- | --- | --- |
+| What this project covers | scopePanel, scopeSeg, scopeWhat, unanalysedRow, unanalysedGo, scopeLog | Conditional fork scope; game's own code vs whole program, excluded library/middleware counts, Analyse N unanalysed functions, disabled controls and job feedback |
+| About this project | projFacts, folderBtn | Platform/game/version or game code and project metadata; open local folder |
+| Reimport | reimportGame, reimportBtn, reimportWork, reimportLog | Conditional support; native file picker, ownership and destructive-impact confirmation, stops helpers; keeps matches only when target bytes unchanged, preserves notes/settings, progress/log/error |
+| Save your progress | savePanel, saveTitle, saveState, saveAbout, saveAboutFork, saveFolder, saveGo, saveLog | Ordinary progress folder vs fork closest attempts in best/; remembered folder, native picker, empty-path default, Save now, saved time and result log |
+| Remove project | deleteBtn | Danger zone; opens [REMOVE_PROJECT](REMOVE_PROJECT.md), keep/delete folder choice |
+
+Related parity: CMP-01–41, PST-01–12, PRJ-05, PRJ-14. See [COMPILER_PROFILE_TEST](COMPILER_PROFILE_TEST.md), [COMPILER_RESULTS](COMPILER_RESULTS.md), [SHARED_DIALOG](SHARED_DIALOG.md).
