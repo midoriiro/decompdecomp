@@ -2,51 +2,60 @@
 
 Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Status: **1/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
 
-Each interface is reviewed separately; these files are starting points, not final reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
+Interfaces are reviewed one section at a time; these files are starting points, not final reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
 
-## Interface review checklist
+## Section review checklist
 
-- [ ] [Application shell and navigation](SHELL.md)
-- [ ] [Home](HOME.md)
-- [ ] [Public decompilation catalog](PUBLIC_DECOMPS.md)
-- [ ] [Project shell](PROJECT.md)
-- [ ] [Project — Overview](PROJECT_OVERVIEW.md)
-- [ ] [Project — Functions](PROJECT_FUNCTIONS.md)
-- [ ] [Project — Agents](PROJECT_AGENTS.md)
-- [ ] [Project — Settings](PROJECT_SETTINGS.md)
-- [ ] [Function inspector shell](FUNCTION_INSPECTOR.md)
-- [ ] [Function inspector — Diff](FUNCTION_DIFF.md)
-- [ ] [Function inspector — Edit](FUNCTION_EDIT.md)
-- [ ] [Function inspector — Deep Permuter](FUNCTION_DEEP_PERMUTER.md)
-- [ ] [Function inspector — History](FUNCTION_HISTORY.md)
-- [ ] [Agent launcher](AGENT_LAUNCHER.md)
-- [ ] [Global Agents & Models page](AGENTS_MODELS.md)
-- [ ] [Agent account dialog](AGENT_ACCOUNT.md)
-- [ ] [Individual agent prompts dialog](AGENT_PROMPTS.md)
-- [ ] [Individual agent tools dialog](AGENT_TOOLS.md)
-- [ ] [Global Compilers & Tools page](COMPILERS_TOOLS.md)
-- [ ] [Global Settings page](SETTINGS.md)
-- [ ] [Local file/folder import dialog](IMPORT_PATH.md)
-- [ ] [Restore saved project dialog](RESTORE.md)
-- [ ] [Remove missing project dialog](REMOVE_MISSING_PROJECT.md)
-- [ ] [Rename project dialog](RENAME_PROJECT.md)
-- [ ] [Remove project dialog](REMOVE_PROJECT.md)
-- [ ] [Export/source dialog](EXPORT_PROJECT.md)
-- [ ] [Collaboration and sharing dialog](COLLABORATION.md)
-- [ ] [Join room dialog](JOIN_ROOM.md)
-- [ ] [Reconnect room dialog](RECONNECT_ROOM.md)
-- [ ] [Create fork dialog](FORK_DIALOG.md)
-- [ ] [Fork setup panel](FORK_SETUP.md)
-- [ ] [Room cover panel](ROOM_COVER.md)
-- [ ] [Compiler profile test dialog](COMPILER_PROFILE_TEST.md)
-- [ ] [Compiler comparison results dialog](COMPILER_RESULTS.md)
-- [ ] [Install compiler or tool dialog](INSTALL_TOOLCHAIN.md)
-- [ ] [Linux compiler runner dialog](LINUX_RUNNER.md)
-- [ ] [Update available dialog](UPDATE_AVAILABLE.md)
-- [ ] [Switch release/branch dialog](SWITCH_SOURCE.md)
-- [ ] [Updating application dialog](UPDATING.md)
-- [ ] [Close/quit confirmations](CLOSE_APPLICATION.md)
-- [ ] [Notification center](NOTIFICATIONS.md)
-- [ ] [Shared dialog container and overlays](SHARED_DIALOG.md)
+- [x] **Navigation and main pages** — static review accepted
+  - [SHELL.md](SHELL.md)
+  - [HOME.md](HOME.md)
+  - [PUBLIC_DECOMPS.md](PUBLIC_DECOMPS.md)
+- [ ] **Project**
+  - [PROJECT.md](PROJECT.md)
+  - [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)
+  - [PROJECT_FUNCTIONS.md](PROJECT_FUNCTIONS.md)
+  - [PROJECT_AGENTS.md](PROJECT_AGENTS.md)
+  - [PROJECT_SETTINGS.md](PROJECT_SETTINGS.md)
+- [ ] **Function inspector**
+  - [FUNCTION_INSPECTOR.md](FUNCTION_INSPECTOR.md)
+  - [FUNCTION_DIFF.md](FUNCTION_DIFF.md)
+  - [FUNCTION_EDIT.md](FUNCTION_EDIT.md)
+  - [FUNCTION_DEEP_PERMUTER.md](FUNCTION_DEEP_PERMUTER.md)
+  - [FUNCTION_HISTORY.md](FUNCTION_HISTORY.md)
+- [ ] **Agents and models**
+  - [AGENT_LAUNCHER.md](AGENT_LAUNCHER.md)
+  - [AGENTS_MODELS.md](AGENTS_MODELS.md)
+  - [AGENT_ACCOUNT.md](AGENT_ACCOUNT.md)
+  - [AGENT_PROMPTS.md](AGENT_PROMPTS.md)
+  - [AGENT_TOOLS.md](AGENT_TOOLS.md)
+- [ ] **Global settings**
+  - [COMPILERS_TOOLS.md](COMPILERS_TOOLS.md)
+  - [SETTINGS.md](SETTINGS.md)
+- [ ] **Project management**
+  - [IMPORT_PATH.md](IMPORT_PATH.md)
+  - [RESTORE.md](RESTORE.md)
+  - [REMOVE_MISSING_PROJECT.md](REMOVE_MISSING_PROJECT.md)
+  - [RENAME_PROJECT.md](RENAME_PROJECT.md)
+  - [REMOVE_PROJECT.md](REMOVE_PROJECT.md)
+  - [EXPORT_PROJECT.md](EXPORT_PROJECT.md)
+- [ ] **Collaboration and forks**
+  - [COLLABORATION.md](COLLABORATION.md)
+  - [JOIN_ROOM.md](JOIN_ROOM.md)
+  - [RECONNECT_ROOM.md](RECONNECT_ROOM.md)
+  - [FORK_DIALOG.md](FORK_DIALOG.md)
+  - [FORK_SETUP.md](FORK_SETUP.md)
+  - [ROOM_COVER.md](ROOM_COVER.md)
+- [ ] **Compilers**
+  - [COMPILER_PROFILE_TEST.md](COMPILER_PROFILE_TEST.md)
+  - [COMPILER_RESULTS.md](COMPILER_RESULTS.md)
+  - [INSTALL_TOOLCHAIN.md](INSTALL_TOOLCHAIN.md)
+  - [LINUX_RUNNER.md](LINUX_RUNNER.md)
+- [ ] **Application and cross-cutting interfaces**
+  - [UPDATE_AVAILABLE.md](UPDATE_AVAILABLE.md)
+  - [SWITCH_SOURCE.md](SWITCH_SOURCE.md)
+  - [UPDATING.md](UPDATING.md)
+  - [CLOSE_APPLICATION.md](CLOSE_APPLICATION.md)
+  - [NOTIFICATIONS.md](NOTIFICATIONS.md)
+  - [SHARED_DIALOG.md](SHARED_DIALOG.md)

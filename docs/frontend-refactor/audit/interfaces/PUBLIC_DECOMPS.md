@@ -1,24 +1,22 @@
-# Public decompilation catalog
+# Public decompilation repository entry
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html:164–174; js/project.js:713–782.
 
-## Source anchors
+## Existing interface
 
-index.html:164–174; js/project.js
+There is **no browsable community catalog** in this revision. The source explicitly notes the old decomp.dev listing is gone. The internal view ID catalog is retained.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): FRK. Exact IDs to be mapped during detailed review.
+| Element | Anchor | Behavior |
+| --- | --- | --- |
+| Page header | .page-head | Public decomps / Continue a public decomp |
+| Introductory text | .page-head paragraph | Contribution/AI policy checked before cloning; local fork, no automatic push or PR |
+| Repository address | repoUrl | HTTPS repository address, trimmed |
+| Look at it | repoFork | Disabled until valid format; opens fork dialog |
+| Inline validation | repoWhy | role=status; empty on blank or valid input; specific feedback for SSH, unsupported/malformed addresses |
+| Keyboard submit | repoUrl keydown | Enter triggers button click |
 
-## Initial scope
+Accepted formats: HTTPS GitHub, GitLab, Codeberg or git.* host, owner/repository, optional .git and trailing slash; SSH or malformed addresses rejected. Format validation is not repository existence verification. Entry points: Home quick-start card and New project menu. Valid address derives repository name and opens [FORK_DIALOG](FORK_DIALOG.md), which owns policy fetch, consent, clone progress/errors and successful project navigation. No separate catalog list, search filters or loading state on this page itself.
 
-Repository input, catalog, repository inspection, fork entry point and loading/error states.
-
-## Detailed review checklist
-
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Related parity: FRK-02–05; FRK-01 corrected in FEATURES.md to repository-entry page (stable ID retained). Runtime verification deferred.

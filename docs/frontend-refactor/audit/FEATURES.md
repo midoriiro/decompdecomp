@@ -338,7 +338,7 @@ Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/
 
 Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
-- [ ] FRK-01 — Public decompilation catalog
+- [ ] FRK-01 — Public decompilation repository-entry page (no browsable catalog in the current GUI)
 - [ ] FRK-02 — Import from GitHub URL
 - [ ] FRK-03 — Inspect repository
 - [ ] FRK-04 — Display project's AI policy
