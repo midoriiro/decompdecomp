@@ -13,7 +13,7 @@ Planned reports (create as each audit task is performed):
 | [API.md](API.md) | Backend API contracts |
 | [STATE.md](STATE.md) | State management |
 | [SYNC.md](SYNC.md) | Polling, timers and events |
-| `PERSISTENCE.md` | Local and server persistence |
+| [PERSISTENCE.md](PERSISTENCE.md) | Local and server persistence |
 | `DEPENDENCIES.md` | External dependencies |
 | `TESTS.md` | Existing tests and guarantees |
 | `PACKAGING.md` | Windows packaging and launch |
