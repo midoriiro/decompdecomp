@@ -12,7 +12,7 @@ Planned reports (create as each audit task is performed):
 | [STYLES.md](STYLES.md) | CSS and themes |
 | [API.md](API.md) | Backend API contracts |
 | [STATE.md](STATE.md) | State management |
-| `SYNC.md` | Polling, timers and events |
+| [SYNC.md](SYNC.md) | Polling, timers and events |
 | `PERSISTENCE.md` | Local and server persistence |
 | `DEPENDENCIES.md` | External dependencies |
 | `TESTS.md` | Existing tests and guarantees |
