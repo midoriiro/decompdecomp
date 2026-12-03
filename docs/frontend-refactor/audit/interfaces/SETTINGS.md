@@ -1,24 +1,40 @@
-# Global Settings page
+# Global Settings
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html:516–530; js/pages.js:253–308, 313–433; js/base.js:216–253; app.css (cols, stack-col).
 
-## Source anchors
+## Layout
 
-index.html:516–534; js/pages.js; js/base.js
+Settings / How decompdecomp works for you. Two-column responsive layout: Agents left; This computer, ROM library and About stacked right. Global settings, not project-specific settings.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): SET. Exact IDs to be mapped during detailed review.
+## Agents (setAgents)
 
-## Initial scope
+| Control | Anchor | Values / persistence |
+| --- | --- | --- |
+| Functions per agent session | perSession | Numeric min 1 max 20; st.settings.per_session; default for launcher, context explanation |
+| Budget | budgetSet | Numeric min 0 step .5 USD; 0 means no limit; project agent spend as reported, not subscription allowance |
+| Autopilot after each import | autopilotSet | Checked unless explicitly false; machine drafts/free matches explanation |
 
-Agents, This computer, ROM library and About; audit exact controls, defaults, validation, update and channel settings.
+Save each on change through POST /api/settings, no common Save button. Success toast (Saved. / Budget saved.), error toast; updates S.st.settings. HTML constraints are not a substitute for backend validation (API audit pending).
 
-## Detailed review checklist
+## This computer (setComputer)
 
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Appearance themeSeg: System, Light, Dark. Persist explicit theme in localStorage; System removes override and follows system preference, with optional system-theme URL light/dark supplied by WSLg launcher; invalid saved choice falls back to System. Apply theme and update sidebar button accessible title (cycles System/Light/Dark). Map colors refresh as applicable. Projects live in displays st.home via copyable command box, read-only path, no change-folder control.
+
+## ROM library
+
+romLibrary path input, placeholder /Volumes/Data/ROMs; romLibraryPick opens native folder picker (title ROM library folder); selecting path fills field only, cancel leaves unchanged, error toast. romLibrarySave trims and saves via API; empty disables. Explanation: imported projects recursively search for expected SHA-1, normalize N64 byte order, local files, extract archives first.
+
+## About (setAbout)
+
+Version and host platform, AGPL-3.0, local/no account/no telemetry-to-project statement, attribution to Sam Wolfs/decomp.wtf through 0.10.6. Source links currently point to upstream n-delic/decompdecomp (not this fork); document existing behavior, do not change links during audit.
+
+Development copy: Updates text, no update controls, git pull guidance. Installed copy:
+- Update source label releases on GitHub or branch @ first seven commit chars (unknown fallback).
+- upText: Checking…, error, New: version or branch @ short commit (+ version if changed), Not looking for updates., Up to date. upCheck Check now forces refresh even when periodic checks disabled. upGo2 Update now inserted when available and absent, opens update offer; existing handler does not explicitly remove it on subsequent nonavailable result.
+- checkUpdateSet Look for updates, autoUpdateSet Install updates by itself when no helper working; save individually, contextual toasts. Check asks only GitHub current version/commit; restart and carry-on explanation.
+- srcBranch input prefilled for branch channel, placeholder its name on GitHub; srcBranchGo Switch to it; srcRelease Back to releases only on branch; branch risk/reporting guidance. Empty branch rejected with toast; opens [SWITCH_SOURCE](SWITCH_SOURCE.md).
+- Periodic frontend update check after 4s and every 10min; development copies skip; available indicator in sidebar; offer only when applicable and dialogs/drawer closed; deferral by version/commit. See [UPDATE_AVAILABLE](UPDATE_AVAILABLE.md), [UPDATING](UPDATING.md), [CLOSE_APPLICATION](CLOSE_APPLICATION.md).
+
+Parity: SET-01–25, NAV-08–09, NAV-18. Backend persistence/validation, update service semantics and runtime verification deferred.

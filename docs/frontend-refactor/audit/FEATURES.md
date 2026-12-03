@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**428 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**438 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -451,7 +451,7 @@ Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under 
 - [ ] MCP-27 — Show one-time bearer configuration and copyable client instructions
 - [ ] MCP-28 — Display local MCP server transport, port and copyable URL
 
-## 15. Toolchain management (14)
+## 15. Toolchain management (19)
 
 Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -469,8 +469,13 @@ Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS un
 - [ ] TLS-12 — Remove registered installation
 - [ ] TLS-13 — Prepare Linux VM
 - [ ] TLS-14 — Check Linux runner
+- [ ] TLS-15 — Display proprietary, platform and Linux VM toolchain metadata
+- [ ] TLS-16 — Offer Install again for changed uninstalled packages and show unsupported state
+- [ ] TLS-17 — Display local build, verification and abbreviated path with full path tooltip
+- [ ] TLS-18 — Register local copies through inline focused form with consent, validation and job feedback
+- [ ] TLS-19 — Show conditional Linux runner card by category with readiness reason
 
-## 16. Global settings and updates (20)
+## 16. Global settings and updates (25)
 
 Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -494,6 +499,11 @@ Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS un
 - [ ] SET-18 — Display update status
 - [ ] SET-19 — Restart application
 - [ ] SET-20 — Quit application
+- [ ] SET-21 — Display and copy global project storage path
+- [ ] SET-22 — Honor system theme and optional launcher system-theme override
+- [ ] SET-23 — Display host platform, license, attribution and source links
+- [ ] SET-24 — Hide update controls for development copies and show git pull guidance
+- [ ] SET-25 — Display update source and short branch commit, manual-check status and conditional update action
 
 ## 17. Synchronization and automatic behavior (17)
 
