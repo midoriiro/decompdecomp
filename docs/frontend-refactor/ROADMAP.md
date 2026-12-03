@@ -1,6 +1,6 @@
 # Frontend refactor roadmap
 
-Status: Phase 1 in progress; 0/10 phases complete. 5/19 phase 1 subtasks complete.
+Status: Phase 1 in progress; 0/10 phases complete. 6/19 phase 1 subtasks complete.
 Source of truth for progress. See [decisions](DECISIONS.md), [target architecture](ARCHITECTURE.md), [migration](MIGRATION.md).
 
 ## 1. Audit existing frontend
@@ -15,8 +15,8 @@ OpenChamber exploration is paused. No further study is required for this audit.
 
 ### decompdecomp audit
 - [x] Inventory frontend files — [report](audit/FILES.md)
-- [ ] Exhaustive feature inventory — next task
-- [ ] Map interfaces (pages, dialogs, panels, menus, forms)
+- [x] Exhaustive feature inventory — [report](audit/FEATURES.md)
+- [ ] Map interfaces (pages, dialogs, panels, menus, forms) — next task
 - [ ] Analyze JavaScript and its dependencies
 - [ ] Analyze CSS and themes
 - [ ] Map backend APIs

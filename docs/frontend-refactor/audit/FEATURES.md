@@ -1,0 +1,480 @@
+# Existing frontend feature inventory and parity checklist
+
+Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
+
+**386 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+
+## 1. Navigation and cross-cutting features (21)
+
+Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] NAV-01 — Navigate between main pages
+- [ ] NAV-02 — URL routing and history
+- [ ] NAV-03 — Dynamic project list
+- [ ] NAV-04 — Filter projects
+- [ ] NAV-05 — Distinct project colors
+- [ ] NAV-06 — New-project menu
+- [ ] NAV-07 — Open/close responsive navigation
+- [ ] NAV-08 — Light, dark and system theme
+- [ ] NAV-09 — Persist theme
+- [ ] NAV-10 — Cross-project notification center
+- [ ] NAV-11 — Unread notification count
+- [ ] NAV-12 — Notification history and grouping
+- [ ] NAV-13 — Navigate from notification
+- [ ] NAV-14 — Clear notifications
+- [ ] NAV-15 — Success and error toasts
+- [ ] NAV-16 — Report bugs
+- [ ] NAV-17 — Forward page errors to application log
+- [ ] NAV-18 — Copy to clipboard
+- [ ] NAV-19 — Keyboard shortcuts and focus management
+- [ ] NAV-20 — Confirm closing while work is active
+- [ ] NAV-21 — Track asynchronous jobs and errors
+
+## 2. Project creation and import (29)
+
+Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] IMP-01 — Select game file
+- [ ] IMP-02 — Drag and drop files
+- [ ] IMP-03 — Select multiple files
+- [ ] IMP-04 — Import from local path
+- [ ] IMP-05 — Import from PC game directory
+- [ ] IMP-06 — Identify ROMs, discs and executables
+- [ ] IMP-07 — Detect platform
+- [ ] IMP-08 — Read game metadata
+- [ ] IMP-09 — Import PDB, MAP or JSONL debug symbols
+- [ ] IMP-10 — Handle unsupported formats
+- [ ] IMP-11 — Confirm legal ownership
+- [ ] IMP-12 — Select compatible compiler
+- [ ] IMP-13 — Automatic compiler selection
+- [ ] IMP-14 — Install missing compilers
+- [ ] IMP-15 — Consent to proprietary toolchains
+- [ ] IMP-16 — Select decompilation scope
+- [ ] IMP-17 — Middleware consent
+- [ ] IMP-18 — Start game analysis
+- [ ] IMP-19 — Track import progress
+- [ ] IMP-20 — View import logs
+- [ ] IMP-21 — Handle failures and retry
+- [ ] IMP-22 — Copy errors for reporting
+- [ ] IMP-23 — Cancel before import
+- [ ] IMP-24 — Load Demo Quest 64
+- [ ] IMP-25 — Restore saved project
+- [ ] IMP-26 — Select save source and game for restoration
+- [ ] IMP-27 — Track and cancel restoration
+- [ ] IMP-28 — Detect and remove missing-project records
+- [ ] IMP-29 — Notice for migration of old MCP configurations
+
+## 3. Projects, progress and maps (24)
+
+Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] PRJ-01 — Open existing project
+- [ ] PRJ-02 — Navigate project tabs
+- [ ] PRJ-03 — Display game and platform information
+- [ ] PRJ-04 — Rename project
+- [ ] PRJ-05 — Open local project folder
+- [ ] PRJ-06 — Overall decompilation progress
+- [ ] PRJ-07 — Function statistics
+- [ ] PRJ-08 — Pace and cost statistics
+- [ ] PRJ-09 — Active-agent indicators
+- [ ] PRJ-10 — Recent matched functions
+- [ ] PRJ-11 — Agent contributions
+- [ ] PRJ-12 — Suggested next action
+- [ ] PRJ-13 — Compiler status and installation warnings
+- [ ] PRJ-14 — Reanalyze project
+- [ ] PRJ-15 — Control autopilot
+- [ ] PRJ-16 — Function progress map
+- [ ] PRJ-17 — Compiler map for supported projects
+- [ ] PRJ-18 — Color by function status
+- [ ] PRJ-19 — Animate active functions
+- [ ] PRJ-20 — Interact with map cells
+- [ ] PRJ-21 — Open inspector from map
+- [ ] PRJ-22 — Incrementally update map after compile attempts
+- [ ] PRJ-23 — Refresh map colors on theme change
+- [ ] PRJ-24 — Handle missing project directory
+
+## 4. Functions and code inspector (35)
+
+Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] FNC-01 — List functions
+- [ ] FNC-02 — Search by name, address or file
+- [ ] FNC-03 — All filter
+- [ ] FNC-04 — To do filter
+- [ ] FNC-05 — Working filter
+- [ ] FNC-06 — Tried filter
+- [ ] FNC-07 — Matched filter
+- [ ] FNC-08 — Polished filter
+- [ ] FNC-09 — First (priority) filter
+- [ ] FNC-10 — Filter counts
+- [ ] FNC-11 — Progressive list loading
+- [ ] FNC-12 — Open inspector
+- [ ] FNC-13 — Previous/next function navigation
+- [ ] FNC-14 — Expand inspector
+- [ ] FNC-15 — Display function information
+- [ ] FNC-16 — Display matching score
+- [ ] FNC-17 — Set and remove priority
+- [ ] FNC-18 — Set function aside
+- [ ] FNC-19 — Reopen set-aside function
+- [ ] FNC-20 — Compare assembly against latest attempt
+- [ ] FNC-21 — Compare assembly against best attempt
+- [ ] FNC-22 — Assembly syntax highlighting
+- [ ] FNC-23 — Fold/unfold identical instructions
+- [ ] FNC-24 — Highlight assembly differences
+- [ ] FNC-25 — View and edit C code
+- [ ] FNC-26 — C syntax highlighting
+- [ ] FNC-27 — Copy source
+- [ ] FNC-28 — Manual compile and compare
+- [ ] FNC-29 — Manually claim function
+- [ ] FNC-30 — Automatically release manual claim
+- [ ] FNC-31 — Attempt history
+- [ ] FNC-32 — Matching score history chart
+- [ ] FNC-33 — View notes
+- [ ] FNC-34 — Add notes
+- [ ] FNC-35 — Refresh function information while agents work
+
+## 5. Deep Permuter (11)
+
+Sources: deep-permuter.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] DPM-01 — Start local search
+- [ ] DPM-02 — Configure time limit
+- [ ] DPM-03 — Configure variant limit
+- [ ] DPM-04 — Stop search
+- [ ] DPM-05 — Track progress
+- [ ] DPM-06 — Chart result progression
+- [ ] DPM-07 — View detailed output
+- [ ] DPM-08 — View best diff
+- [ ] DPM-09 — Reconnect to existing search
+- [ ] DPM-10 — Keep results isolated per function
+- [ ] DPM-11 — Display verified improvements
+
+## 6. Agents and sessions (32)
+
+Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] AGT-01 — View active agents
+- [ ] AGT-02 — Identify agent state
+- [ ] AGT-03 — Display current function
+- [ ] AGT-04 — Display time spent working
+- [ ] AGT-05 — Open function from agent
+- [ ] AGT-06 — List project agents
+- [ ] AGT-07 — Sort agents and sessions
+- [ ] AGT-08 — View individual statistics
+- [ ] AGT-09 — Stop individual agent
+- [ ] AGT-10 — Restart individual agent
+- [ ] AGT-11 — Remove stopped agent
+- [ ] AGT-12 — Stop all agents
+- [ ] AGT-13 — Remove paused agents
+- [ ] AGT-14 — Display costs by model
+- [ ] AGT-15 — Rank models by cost per match
+- [ ] AGT-16 — Model recommendations
+- [ ] AGT-17 — Dismiss and remember recommendations
+- [ ] AGT-18 — View global activity feed
+- [ ] AGT-19 — View individual agent log
+- [ ] AGT-20 — Return to global feed
+- [ ] AGT-21 — Display agent messages
+- [ ] AGT-22 — Display agent reasoning
+- [ ] AGT-23 — Display tool calls
+- [ ] AGT-24 — Render simple Markdown
+- [ ] AGT-25 — Group events
+- [ ] AGT-26 — Compile and match history
+- [ ] AGT-27 — Display autopilot events
+- [ ] AGT-28 — Identify agents on other computers
+- [ ] AGT-29 — Distinct computer colors
+- [ ] AGT-30 — Activity charts
+- [ ] AGT-31 — Access per-agent prompt settings
+- [ ] AGT-32 — Access per-agent tool settings
+
+## 7. Agent launcher (21)
+
+Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] LCH-01 — Select agent type
+- [ ] LCH-02 — Detect installed agents
+- [ ] LCH-03 — Install missing agent
+- [ ] LCH-04 — Select predefined model
+- [ ] LCH-05 — Enter custom model
+- [ ] LCH-06 — Select multiple models
+- [ ] LCH-07 — Configure reasoning effort
+- [ ] LCH-08 — Select task type
+- [ ] LCH-09 — Configure agent count
+- [ ] LCH-10 — Configure functions per session
+- [ ] LCH-11 — Use global defaults
+- [ ] LCH-12 — Select account
+- [ ] LCH-13 — Handle unavailable accounts
+- [ ] LCH-14 — Select API endpoint
+- [ ] LCH-15 — Select multiple API endpoints
+- [ ] LCH-16 — Create endpoint from launcher
+- [ ] LCH-17 — Fetch available models
+- [ ] LCH-18 — Add custom API or CLI models
+- [ ] LCH-19 — Validate launch parameters and limits
+- [ ] LCH-20 — Launch multiple agents concurrently
+- [ ] LCH-21 — Display launch errors
+
+## 8. Decompilation steering (20)
+
+Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] STR-01 — Edit project instructions
+- [ ] STR-02 — Save instructions
+- [ ] STR-03 — Default claim order
+- [ ] STR-04 — Smallest functions first
+- [ ] STR-05 — Largest functions first
+- [ ] STR-06 — Closest to matching first
+- [ ] STR-07 — Untried functions first
+- [ ] STR-08 — Honor manual priorities
+- [ ] STR-09 — View agent knowledge
+- [ ] STR-10 — Accept knowledge
+- [ ] STR-11 — Reject knowledge
+- [ ] STR-12 — Retract previously accepted knowledge
+- [ ] STR-13 — Automatically accept knowledge agreed by two models
+- [ ] STR-14 — View agent suggestions
+- [ ] STR-15 — Accept compiler suggestions
+- [ ] STR-16 — Dismiss or defer suggestions
+- [ ] STR-17 — View proposed function boundaries
+- [ ] STR-18 — Apply proposed boundary
+- [ ] STR-19 — Dismiss proposed boundary
+- [ ] STR-20 — Enable/disable autopilot
+
+## 9. Compilers and compilation profiles (41)
+
+Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] CMP-01 — Display current compiler
+- [ ] CMP-02 — Display compiler arguments
+- [ ] CMP-03 — Display profiles by address range
+- [ ] CMP-04 — Group by compiler and arguments
+- [ ] CMP-05 — Group by compiler family
+- [ ] CMP-06 — Group by address range
+- [ ] CMP-07 — Sort by range count
+- [ ] CMP-08 — Sort by verification status
+- [ ] CMP-09 — Sort by ascending or descending address
+- [ ] CMP-10 — Sort by compiler name
+- [ ] CMP-11 — Change compiler manually
+- [ ] CMP-12 — Edit flags manually
+- [ ] CMP-13 — Restore default flags
+- [ ] CMP-14 — Assign compiler to specific ranges
+- [ ] CMP-15 — Remove range configuration
+- [ ] CMP-16 — Revert previous configuration
+- [ ] CMP-17 — Automatically apply proven compiler changes
+- [ ] CMP-18 — Find better configurations
+- [ ] CMP-19 — Limit search to flag variations
+- [ ] CMP-20 — Limit search to profiles already used
+- [ ] CMP-21 — Retest completed functions
+- [ ] CMP-22 — Automatically apply exact matches
+- [ ] CMP-23 — Start and stop comparisons
+- [ ] CMP-24 — Track comparison progress
+- [ ] CMP-25 — View completed function count
+- [ ] CMP-26 — View improvements
+- [ ] CMP-27 — View exact matches
+- [ ] CMP-28 — View detailed results
+- [ ] CMP-29 — Sort results by score, function or recency
+- [ ] CMP-30 — View alternative profiles
+- [ ] CMP-31 — Apply individual improvement
+- [ ] CMP-32 — Apply improvements in bulk
+- [ ] CMP-33 — Handle stale results
+- [ ] CMP-34 — Compare profile with default profile
+- [ ] CMP-35 — Test matched functions against default profile
+- [ ] CMP-36 — Test nonmatching functions
+- [ ] CMP-37 — Track and stop profile tests
+- [ ] CMP-38 — View failure groups
+- [ ] CMP-39 — Apply verified matches
+- [ ] CMP-40 — Navigate to affected functions
+- [ ] CMP-41 — Recheck configurations
+
+## 10. Project settings, saves and export (17)
+
+Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] PST-01 — Limit scope to game's own code
+- [ ] PST-02 — Extend scope to whole program
+- [ ] PST-03 — Analyze unanalysed functions
+- [ ] PST-04 — Reimport game
+- [ ] PST-05 — Recheck existing functions
+- [ ] PST-06 — Configure save folder
+- [ ] PST-07 — Choose save folder with native picker
+- [ ] PST-08 — Remember save folder
+- [ ] PST-09 — Manually save progress
+- [ ] PST-10 — Remove project while retaining files
+- [ ] PST-11 — Remove project and files
+- [ ] PST-12 — Confirm deletion
+- [ ] PST-13 — Export source code
+- [ ] PST-14 — Track export
+- [ ] PST-15 — Open exported folder
+- [ ] PST-16 — Measure matches with objdiff for forks
+- [ ] PST-17 — Rebuild and compare game for supported projects
+
+## 11. Collaboration (24)
+
+Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] COL-01 — Create room
+- [ ] COL-02 — Share via Cloudflare tunnel
+- [ ] COL-03 — Share via custom address
+- [ ] COL-04 — Select port
+- [ ] COL-05 — Suggested network addresses
+- [ ] COL-06 — Private/public visibility
+- [ ] COL-07 — Require approval for new members
+- [ ] COL-08 — Generate invite link
+- [ ] COL-09 — Copy invite link
+- [ ] COL-10 — Rotate invite link
+- [ ] COL-11 — Stop sharing
+- [ ] COL-12 — List members
+- [ ] COL-13 — Approve member
+- [ ] COL-14 — Decline member
+- [ ] COL-15 — Remove member
+- [ ] COL-16 — Join room by invitation
+- [ ] COL-17 — Set participant name
+- [ ] COL-18 — Select local game copy
+- [ ] COL-19 — Confirm legal ownership
+- [ ] COL-20 — Reconnect with new link
+- [ ] COL-21 — Display connection status
+- [ ] COL-22 — Leave room
+- [ ] COL-23 — View remote agents
+- [ ] COL-24 — Handle collaboration errors
+
+## 12. Community projects and forks (16)
+
+Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] FRK-01 — Public decompilation catalog
+- [ ] FRK-02 — Import from GitHub URL
+- [ ] FRK-03 — Inspect repository
+- [ ] FRK-04 — Display project's AI policy
+- [ ] FRK-05 — Confirm fork conditions
+- [ ] FRK-06 — Create local fork
+- [ ] FRK-07 — Identify required files
+- [ ] FRK-08 — Select or upload game
+- [ ] FRK-09 — Use local path
+- [ ] FRK-10 — Search ROM library
+- [ ] FRK-11 — Set up and build project
+- [ ] FRK-12 — Build with files already in place
+- [ ] FRK-13 — Check project
+- [ ] FRK-14 — Retry project check
+- [ ] FRK-15 — Create source files for uncovered functions
+- [ ] FRK-16 — Initial progress measurement with objdiff
+
+## 13. Agent and model configuration (24)
+
+Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] MDL-01 — List agent applications
+- [ ] MDL-02 — Automatically detect applications
+- [ ] MDL-03 — Manually refresh detection
+- [ ] MDL-04 — Install supported applications
+- [ ] MDL-05 — Access application documentation
+- [ ] MDL-06 — List configured accounts
+- [ ] MDL-07 — Add account
+- [ ] MDL-08 — Use existing configuration directory
+- [ ] MDL-09 — Rename account
+- [ ] MDL-10 — Remove account and stop its agents
+- [ ] MDL-11 — View configuration directory
+- [ ] MDL-12 — View account usage information
+- [ ] MDL-13 — List API endpoints
+- [ ] MDL-14 — Create endpoint
+- [ ] MDL-15 — Edit endpoint
+- [ ] MDL-16 — Remove endpoint
+- [ ] MDL-17 — Select API provider
+- [ ] MDL-18 — Configure model name
+- [ ] MDL-19 — Configure API address
+- [ ] MDL-20 — Configure API key
+- [ ] MDL-21 — Forget saved API key
+- [ ] MDL-22 — Configure endpoint name
+- [ ] MDL-23 — Configure context size
+- [ ] MDL-24 — Configure maximum concurrent sessions
+
+## 14. Prompts, tools and MCP (20)
+
+Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] MCP-01 — Configure global prompts
+- [ ] MCP-02 — Configure per-agent prompts
+- [ ] MCP-03 — Inherit global values
+- [ ] MCP-04 — Override individual prompts
+- [ ] MCP-05 — Preview prompt
+- [ ] MCP-06 — Include project and continuation context
+- [ ] MCP-07 — MCP tool catalog
+- [ ] MCP-08 — View tool schemas
+- [ ] MCP-09 — View tool usage statistics
+- [ ] MCP-10 — Refresh usage statistics
+- [ ] MCP-11 — Globally enable/disable optional tools
+- [ ] MCP-12 — Disable additional tools per agent
+- [ ] MCP-13 — Protect required core tools
+- [ ] MCP-14 — Inherit global tool policy
+- [ ] MCP-15 — Select project for manual connection
+- [ ] MCP-16 — Create manual MCP connection
+- [ ] MCP-17 — View connection information
+- [ ] MCP-18 — View existing connections
+- [ ] MCP-19 — Refresh manual connections
+- [ ] MCP-20 — View tools available for connection
+
+## 15. Toolchain management (14)
+
+Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] TLS-01 — Compiler and tool catalog
+- [ ] TLS-02 — Filter by category
+- [ ] TLS-03 — Display category counts
+- [ ] TLS-04 — Display installation status
+- [ ] TLS-05 — Install toolchains
+- [ ] TLS-06 — Install required compilers in bulk
+- [ ] TLS-07 — Consent to proprietary tools
+- [ ] TLS-08 — Configure local toolchain
+- [ ] TLS-09 — Add multiple local installations
+- [ ] TLS-10 — Select installation directory
+- [ ] TLS-11 — Validate local installation
+- [ ] TLS-12 — Remove registered installation
+- [ ] TLS-13 — Prepare Linux VM
+- [ ] TLS-14 — Check Linux runner
+
+## 16. Global settings and updates (20)
+
+Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] SET-01 — Functions per session
+- [ ] SET-02 — Maximum project budget
+- [ ] SET-03 — Automatic autopilot after import
+- [ ] SET-04 — Application appearance
+- [ ] SET-05 — Configure ROM library
+- [ ] SET-06 — Disable ROM library
+- [ ] SET-07 — Display installed version
+- [ ] SET-08 — Manually check updates
+- [ ] SET-09 — Automatically check updates
+- [ ] SET-10 — New-version notification
+- [ ] SET-11 — Manually install update
+- [ ] SET-12 — Defer update
+- [ ] SET-13 — Automatically install updates
+- [ ] SET-14 — Wait for idle agents before auto-update
+- [ ] SET-15 — Switch GitHub branch
+- [ ] SET-16 — Return to releases
+- [ ] SET-17 — Confirm source switch
+- [ ] SET-18 — Display update status
+- [ ] SET-19 — Restart application
+- [ ] SET-20 — Quit application
+
+## 17. Synchronization and automatic behavior (17)
+
+Sources: base.js, project.js, sidebar.js, map.js, agents.js, steering.js, deep-permuter.js (under `src/decompnet/app/static/`, JS under `js/`).
+
+- [ ] SYN-01 — Automatically refresh projects
+- [ ] SYN-02 — Refresh active agents
+- [ ] SYN-03 — Refresh function claims
+- [ ] SYN-04 — Refresh compile attempts
+- [ ] SYN-05 — Refresh statistics
+- [ ] SYN-06 — Periodically refresh full map
+- [ ] SYN-07 — Incrementally refresh map
+- [ ] SYN-08 — Refresh cross-project notifications
+- [ ] SYN-09 — Refresh model costs
+- [ ] SYN-10 — Refresh agent knowledge
+- [ ] SYN-11 — Track long-running jobs
+- [ ] SYN-12 — Reconnect to existing jobs
+- [ ] SYN-13 — Stop polling when changing projects
+- [ ] SYN-14 — Discard stale responses
+- [ ] SYN-15 — Isolate results across projects and functions
+- [ ] SYN-16 — Preserve log reading state
+- [ ] SYN-17 — Limit concurrent refreshes
+
+## Follow-up
+
+Interface mapping, API contracts, state, synchronization, persistence, dependencies, tests and packaging remain separate audit tasks. Expand this checklist when those audits reveal additional behavior. Preserve the existing Python backend and existing tests.
