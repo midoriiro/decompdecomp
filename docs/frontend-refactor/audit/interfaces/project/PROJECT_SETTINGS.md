@@ -40,3 +40,22 @@ Related parity: CMP-01–41, PST-01–12, PRJ-05, PRJ-14. See [COMPILER_PROFILE_
 Detailed workflows: [REIMPORT_PROJECT](../project-management/REIMPORT_PROJECT.md), [SAVE_PROJECT](../project-management/SAVE_PROJECT.md).
 
 Detailed compiler workflows: [COMPILER_COMPARISON](../compilers/COMPILER_COMPARISON.md), [COMPILER_RESULTS](../compilers/COMPILER_RESULTS.md), [COMPILER_PROFILE_COMPARE](../compilers/COMPILER_PROFILE_COMPARE.md), [COMPILER_PROFILE_TEST](../compilers/COMPILER_PROFILE_TEST.md).
+
+## Profile verification details
+Source: js/steering.js:388–576,650–685,838–907.
+
+Default profile disclosure: Default badge, flags or No arguments, function count and clickable names with status tooltip. Empty messages distinguish zero default functions and details supplied by build. Family group with multiple profiles including default uses Includes default badge and argument-profile count. Range details: file when available, count, Remove, function links; verification reason from backend said or fallback.
+
+| State | Label | Fallback reason |
+| --- | --- | --- |
+| confirmed | checked | its neighbours agree |
+| quirk | doubtful | its neighbours don't agree: it may be one function's quirk |
+| checking | being checked | the app tries its neighbours with that compiler |
+| waiting | waiting | agents try its neighbours when they take them |
+| empty | not checked yet | none |
+
+Removed range appears temporarily with removed label and Revert until subsequent unrelated redraw. Revert restores previous compiler/flags but reopened functions stay open; no restoration of previous matches. Changing selected compiler clears flags; blank flags use defaults. Whole-project fork change reports switched source-file count and files keeping previous compiler because matches need it.
+
+Evidence shows survey running/last run/not run/no map, counts tried and confirmed, alternate compiler stretches and up to 20 newest checks, verification status/ranges/compiler/reason. While checking, poll every 5s with summary=1, reuse cached default/range function lists; fetch full answer after checking ends. Discard response if project/tab changed. Check again now initiates survey. Scope text distinguishes without-source functions counted but not available to agents, unanalysed code and hand-written assembly. About facts include code bytes and folder, repository/layout for forks.
+
+Additional parity: CMP-52–55, PST-26.

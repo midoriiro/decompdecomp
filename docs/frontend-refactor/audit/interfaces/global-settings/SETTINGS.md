@@ -38,3 +38,5 @@ Development copy: Updates text, no update controls, git pull guidance. Installed
 - Periodic frontend update check after 4s and every 10min; development copies skip; available indicator in sidebar; offer only when applicable and dialogs/drawer closed; deferral by version/commit. See [UPDATE_AVAILABLE](../application/UPDATE_AVAILABLE.md), [UPDATING](../application/UPDATING.md), [CLOSE_APPLICATION](../application/CLOSE_APPLICATION.md).
 
 Parity: SET-01–25, NAV-08–09, NAV-18. Backend persistence/validation, update service semantics and runtime verification deferred.
+
+Windows native caption follows computed page theme via pywebview set_theme on readiness, data-theme change and system preference change; see [NATIVE_WINDOW](../application/NATIVE_WINDOW.md). Additional parity: NAV-33.

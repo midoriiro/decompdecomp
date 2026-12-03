@@ -28,7 +28,13 @@ roomPanel/roomAgents: conditional remote computer rows with names/colors and age
 ## Steering panels
 
 - Instructions for agents: instrState, instrEdit, claimOrder, claimOrderHint, claimOrderExceptions, instrSave. Textarea and save; default, smallest, largest, closest, untried. Dynamic hint; disclosure explains starred/dependency/twin priority, strongest-model fallback and waiting/recent-release exceptions. Named claims still honored.
-- What agents learned: knowState, knowAuto, knowList. Two-model consensus option; pending/accepted/rejected proposals with author/time/content, Give it to agents, Reject, Take it back as applicable; pending count/empty message.
-- Waiting for you: suggestPanel/suggestList shown only with suggestions or proposed boundaries; content with author/time, Cut it there/Dismiss, compiler suggestion Use compiler/flags/ranges or Not now, general Dismiss. Compiler-specific suggestions also appear in Settings.
+- What agents learned: knowState, knowAuto, knowList. Two-model consensus option; waiting for a second model / agreed · waiting for you / agents get this with model chips, time and content, Give it to agents, Reject, Take it back as applicable; pending count/empty message.
+- Waiting for you: suggestPanel/suggestList shown only with suggestions or proposed boundaries; content with author/time, Cut it there/Dismiss, general non-compiler suggestions with Dismiss. Compiler-specific suggestions are filtered out here and appear only in Settings → Compiler, with Use compiler/flags/ranges or Not now.
 
 Related parity: AGT-01–32, STR-01–19, SYN-02, SYN-09–10, SYN-16. See [AGENT_LAUNCHER](../agents-and-models/AGENT_LAUNCHER.md), [FUNCTION_INSPECTOR](../function-inspector/FUNCTION_INSPECTOR.md), [PROJECT_SETTINGS](PROJECT_SETTINGS.md).
+
+## Activity and steering variants
+Source: js/agents.js:685–824; js/steering.js:95–204.
+Grouped rows distinguish started, working with compile count/best score, last one didn't compile, matched after N compiles, matched by another agent, set aside with notes and best score, polishing and polished still matches. Attempt precedes same-second match in display ordering; updates move group to top. Polish tag tooltip explains names/types/comment. Text log Markdown supports bold, inline code, headings and bullet conversion only; reasoning and tool entries plain text. Remote rows online/away, matched count, agent/function/compile count or no agent working right now.
+Boundary card contains function name, proposed hexadecimal end, cut-byte count, reason and remaining bytes; Cut it there or Dismiss, success toast and refresh. Knowledge agreed count excludes single-model proposals; both can be accepted or rejected, accepted can be taken back. General suggestions show suggested or N agents agree, optional verification text with checkmark when matches the game. Compiler suggestions use same card renderer in Settings only.
+Additional parity: AGT-33–34, STR-21–22.

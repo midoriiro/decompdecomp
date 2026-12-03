@@ -2,9 +2,9 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**488 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**509 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
-## 1. Navigation and cross-cutting features (31)
+## 1. Navigation and cross-cutting features (40)
 
 Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -39,6 +39,15 @@ Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/
 - [ ] NAV-29 — Restore initial disabled control states after jobs and guard replaced panels
 - [ ] NAV-30 — Show persistent job error summary, deduplicated log details and copy log action
 - [ ] NAV-31 — Open prefilled issue and copy version/source/system/page and recent log separately
+- [ ] NAV-32 — Native window caption controls, drag, resize, snap and DPI behavior (retained native integration)
+- [ ] NAV-33 — Synchronize native caption colors with page/system theme
+- [ ] NAV-34 — Preserve native window dimensions, external links and renderer failure recovery (retained host)
+- [ ] NAV-35 — Preserve macOS native application, Edit and View menus (retained host)
+- [ ] NAV-36 — Open/present window from tray menu and activation (retained host)
+- [ ] NAV-37 — Quit from tray and support reopening without tray (retained host)
+- [ ] NAV-38 — Preserve native prompt, confirm and file/download picker cancellation semantics
+- [ ] NAV-39 — Disable path picker while pending, fill returned path and dispatch input only on selection
+- [ ] NAV-40 — Display platform-specific startup dependency errors before page load (retained host)
 
 ## 2. Project creation and import (33)
 
@@ -189,7 +198,7 @@ Sources: deep-permuter.js, index.html (under `src/decompnet/app/static/`, JS und
 - [ ] DPM-12 — Gate local search on eligibility and lock controls while active
 - [ ] DPM-13 — Display search timing, gain, candidate budget and skipped repeats with phase-specific status
 
-## 6. Agents and sessions (32)
+## 6. Agents and sessions (34)
 
 Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -225,6 +234,8 @@ Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, J
 - [ ] AGT-30 — Activity charts
 - [ ] AGT-31 — Access per-agent prompt settings
 - [ ] AGT-32 — Access per-agent tool settings
+- [ ] AGT-33 — Display grouped activity variants including failed last compile and match by another agent
+- [ ] AGT-34 — Preserve polishing tag, log formatting and remote computer empty/away states
 
 ## 7. Agent launcher (25)
 
@@ -256,7 +267,7 @@ Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] LCH-24 — Preserve model choices when switching agent kinds
 - [ ] LCH-25 — Distinguish model multiplication from endpoint distribution and enforce launch limits
 
-## 8. Decompilation steering (20)
+## 8. Decompilation steering (22)
 
 Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -280,8 +291,10 @@ Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `j
 - [ ] STR-18 — Apply proposed boundary
 - [ ] STR-19 — Dismiss proposed boundary
 - [ ] STR-20 — Enable/disable autopilot
+- [ ] STR-21 — Distinguish single-model, agreed and accepted knowledge; count agreed only
+- [ ] STR-22 — Display proposed function end, cut bytes, reason and remaining bytes; separate compiler suggestions from general suggestions
 
-## 9. Compilers and compilation profiles (51)
+## 9. Compilers and compilation profiles (55)
 
 Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -336,8 +349,12 @@ Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/dec
 - [ ] CMP-49 — Limit displayed alternative candidates and gate apply on score improvement or exactness
 - [ ] CMP-50 — Preserve result sort, expanded rows and scroll during refresh
 - [ ] CMP-51 — Apply all eligible improvements across filters and continue after individual errors
+- [ ] CMP-52 — Display exact verification labels and fallback reasons, default/family badges and empty profile list variants
+- [ ] CMP-53 — Display temporary removed ranges and restore compiler without restoring reopened matches
+- [ ] CMP-54 — Show survey phase, alternate compiler stretches and latest twenty checks
+- [ ] CMP-55 — Refresh compiler checks with summary polling and cached function lists; clear flags when compiler changes
 
-## 10. Project settings, saves and export (25)
+## 10. Project settings, saves and export (26)
 
 Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -366,6 +383,7 @@ Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS
 - [ ] PST-23 — Reimport via native file picker and confirmation, with progress and retained-match result
 - [ ] PST-24 — Save closest unmatched attempts for forks separately from normal progress
 - [ ] PST-25 — Preserve save form per project and ignore results for departed project
+- [ ] PST-26 — Explain scope without-source, unanalysed and assembly distinctions and display code size and folder metadata
 
 ## 11. Collaboration (29)
 
@@ -461,7 +479,7 @@ Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`)
 - [ ] MDL-27 — Show application version, default model, offered models and prerequisite variants
 - [ ] MDL-28 — Populate model and API address when changing provider preset
 
-## 14. Prompts, tools and MCP (28)
+## 14. Prompts, tools and MCP (31)
 
 Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -493,6 +511,9 @@ Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under 
 - [ ] MCP-26 — Revoke manual MCP connection
 - [ ] MCP-27 — Show one-time bearer configuration and copyable client instructions
 - [ ] MCP-28 — Display local MCP server transport, port and copyable URL
+- [ ] MCP-29 — Enumerate all four global prompt fields and two task-specific per-agent fields
+- [ ] MCP-30 — Validate prompt length, allowed placeholders and literal instruction text
+- [ ] MCP-31 — Expose the four named tool presets and protect five mandatory tools
 
 ## 15. Toolchain management (21)
 

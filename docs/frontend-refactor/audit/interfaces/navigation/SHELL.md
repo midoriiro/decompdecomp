@@ -22,7 +22,7 @@ Sources: index.html:16–66; js/sidebar.js:6–139; js/base.js:245–355.
 | Update | navUpdate | Conditional update action |
 | Theme | themeBtn | Cycle appearance; saved selection and system fallback; dynamic accessible label |
 | Quit | quitBtn | Explicit quit flow |
-| Notifications | data-notif, .notif-count | Desktop/mobile triggers and unread counters; see NOTIFICATIONS.md |
+| Notifications | data-notif, .notif-count | Desktop/mobile triggers and unread counters; see [NOTIFICATIONS](../application/NOTIFICATIONS.md) |
 
 ## New project menu
 
@@ -42,3 +42,5 @@ Normal entries show title, one of six project colors, platform, progress percent
 Routes: #/ (home/fallback), #/catalog, #/agents, #/tools, #/settings, #/p/:slug[/tab] (overview default). Hashchange closes drawers, mobile navigation and launcher; same-project tab changes reuse project; other routes stop project polling and invalidate stale responses. Show one of six views and reset scrolling. Initial state populates version, branch, platform support, agent detection and migration notice.
 
 Related parity: NAV-01–21; SYN-01, SYN-13–14, SYN-17. Related overlays: [NOTIFICATIONS](../application/NOTIFICATIONS.md), [UPDATE_AVAILABLE](../application/UPDATE_AVAILABLE.md), [CLOSE_APPLICATION](../application/CLOSE_APPLICATION.md), [SHARED_DIALOG](../application/SHARED_DIALOG.md). Runtime keyboard/responsive and test coverage validation deferred to later audits.
+
+Native frame and tray: [NATIVE_WINDOW](../application/NATIVE_WINDOW.md), [TRAY_MENU](../application/TRAY_MENU.md).
