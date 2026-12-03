@@ -7,7 +7,7 @@ Planned reports (create as each audit task is performed):
 | --- | --- |
 | `FILES.md` | Frontend file inventory |
 | `FEATURES.md` | Exhaustive feature inventory and parity checklist |
-| `INTERFACES.md` | Pages, dialogs, panels and controls |
+| [interfaces/](interfaces/README.md) | Individual interface reports and review checklist |
 | `JAVASCRIPT.md` | Responsibilities and dependencies |
 | `STYLES.md` | CSS and themes |
 | `API.md` | Backend API contracts |
