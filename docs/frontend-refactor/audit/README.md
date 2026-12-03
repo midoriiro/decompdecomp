@@ -9,7 +9,7 @@ Planned reports (create as each audit task is performed):
 | `FEATURES.md` | Exhaustive feature inventory and parity checklist |
 | [interfaces/](interfaces/README.md) | Individual interface reports and review checklist |
 | [JAVASCRIPT.md](JAVASCRIPT.md) | Responsibilities and dependencies |
-| `STYLES.md` | CSS and themes |
+| [STYLES.md](STYLES.md) | CSS and themes |
 | `API.md` | Backend API contracts |
 | `STATE.md` | State management |
 | `SYNC.md` | Polling, timers and events |
