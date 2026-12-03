@@ -16,7 +16,7 @@ OpenChamber exploration is paused. No further study is required for this audit.
 ### decompdecomp audit
 - [x] Inventory frontend files — [report](audit/FILES.md)
 - [x] Exhaustive feature inventory — [report](audit/FEATURES.md)
-- [x] Map interfaces (pages, dialogs, panels, menus, forms) — static review complete (9/9 sections reviewed; reverse coverage corrections integrated); [interface checklist](audit/interfaces/README.md)
+- [x] Map interfaces (pages, dialogs, panels, menus, forms) — static review complete (9/9 sections reviewed; reverse coverage and regression-test review corrections included in this PR); [interface checklist](audit/interfaces/README.md)
 - [ ] Analyze JavaScript and its dependencies
 - [ ] Analyze CSS and themes
 - [ ] Map backend APIs

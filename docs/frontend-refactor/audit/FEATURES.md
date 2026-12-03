@@ -2,9 +2,9 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**509 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**525 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
-## 1. Navigation and cross-cutting features (40)
+## 1. Navigation and cross-cutting features (44)
 
 Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -48,8 +48,12 @@ Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/
 - [ ] NAV-38 — Preserve native prompt, confirm and file/download picker cancellation semantics
 - [ ] NAV-39 — Disable path picker while pending, fill returned path and dispatch input only on selection
 - [ ] NAV-40 — Display platform-specific startup dependency errors before page load (retained host)
+- [ ] NAV-41 — Display server-rendered unpaired browser instructions in serve mode (retained server page)
+- [ ] NAV-42 — Preserve one-time browser pairing, expiry, error and host/port-specific session semantics (retained server behavior)
+- [ ] NAV-43 — Display historical browser compatibility pages for desktop-only instances (retained server pages)
+- [ ] NAV-44 — Preserve path-returning platform picker and empty-path cancellation or timeout behavior
 
-## 2. Project creation and import (33)
+## 2. Project creation and import (36)
 
 Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -86,8 +90,11 @@ Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS 
 - [ ] IMP-31 — Retain restore form and reconnect to an existing restore job
 - [ ] IMP-32 — Cancel restore even before job ID arrives and resume polling after failure
 - [ ] IMP-33 — Report restored matches and matches lost, then open restored project
+- [ ] IMP-34 — Default optional missing-compiler installation to checked only for nonproprietary tools; keep pack consent independent
+- [ ] IMP-35 — Display existing Xbox LTCG import choices with detection default
+- [ ] IMP-36 — Detect PC compiler pack from Rich Header or linker and filter architecture even on early drop
 
-## 3. Projects, progress and maps (39)
+## 3. Projects, progress and maps (40)
 
 Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -130,8 +137,9 @@ Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/s
 - [ ] PRJ-37 — Show pending compiler suggestion count and context-sensitive Settings link
 - [ ] PRJ-38 — Display distinct autopilot, twins and automatic permuter phases and result variants
 - [ ] PRJ-39 — Preserve recent matches and contributor list limits, ordering and empty states
+- [ ] PRJ-40 — Exclude failed attempts from raw-score sparkline and color final zero score as match
 
-## 4. Functions and code inspector (44)
+## 4. Functions and code inspector (46)
 
 Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -179,6 +187,8 @@ Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`
 - [ ] FNC-42 — Distinguish user notes from agent notes
 - [ ] FNC-43 — Display compile failure markers and best-so-far history line
 - [ ] FNC-44 — Prompt for optional set-aside reason with default and cancellation
+- [ ] FNC-45 — Search ROM segments only after no name/address hit; include source file directly for forks
+- [ ] FNC-46 — Preserve 200 initial rows, 500 more, missing dates and status ordering
 
 ## 5. Deep Permuter (13)
 
@@ -237,7 +247,7 @@ Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, J
 - [ ] AGT-33 — Display grouped activity variants including failed last compile and match by another agent
 - [ ] AGT-34 — Preserve polishing tag, log formatting and remote computer empty/away states
 
-## 7. Agent launcher (25)
+## 7. Agent launcher (26)
 
 Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -266,6 +276,7 @@ Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] LCH-23 — Remember up to eight recent CLI models and restore launcher selection
 - [ ] LCH-24 — Preserve model choices when switching agent kinds
 - [ ] LCH-25 — Distinguish model multiplication from endpoint distribution and enforce launch limits
+- [ ] LCH-26 — Retain selected account across provider changes but omit it for unsupported agents or default sign-in
 
 ## 8. Decompilation steering (22)
 
@@ -294,7 +305,7 @@ Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `j
 - [ ] STR-21 — Distinguish single-model, agreed and accepted knowledge; count agreed only
 - [ ] STR-22 — Display proposed function end, cut bytes, reason and remaining bytes; separate compiler suggestions from general suggestions
 
-## 9. Compilers and compilation profiles (55)
+## 9. Compilers and compilation profiles (57)
 
 Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -353,6 +364,8 @@ Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/dec
 - [ ] CMP-53 — Display temporary removed ranges and restore compiler without restoring reopened matches
 - [ ] CMP-54 — Show survey phase, alternate compiler stretches and latest twenty checks
 - [ ] CMP-55 — Refresh compiler checks with summary polling and cached function lists; clear flags when compiler changes
+- [ ] CMP-56 — Close profile menu and restore summary focus on action or Escape
+- [ ] CMP-57 — Report switched fork source files and those retaining prior compiler to preserve matches
 
 ## 10. Project settings, saves and export (26)
 
@@ -446,7 +459,7 @@ Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] FRK-21 — Offer retry setup when verified ROM already exists in project
 - [ ] FRK-22 — Provide manual setup steps, copyable terminal command and optional README excerpt
 
-## 13. Agent and model configuration (28)
+## 13. Agent and model configuration (30)
 
 Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -478,6 +491,8 @@ Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`)
 - [ ] MDL-26 — Copy account-specific sign-in command and retain login files on removal
 - [ ] MDL-27 — Show application version, default model, offered models and prerequisite variants
 - [ ] MDL-28 — Populate model and API address when changing provider preset
+- [ ] MDL-29 — Display eight existing API provider presets and distinct global/compact form defaults
+- [ ] MDL-30 — Refresh agent detection at 1.5-second intervals and rerender when complete
 
 ## 14. Prompts, tools and MCP (31)
 
@@ -541,7 +556,7 @@ Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS un
 - [ ] TLS-20 — Distinguish single installation dialog, bulk notification flow and import-time installation
 - [ ] TLS-21 — Report bulk compiler draft-test results after installation
 
-## 16. Global settings and updates (30)
+## 16. Global settings and updates (31)
 
 Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -575,6 +590,7 @@ Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS un
 - [ ] SET-28 — Reconnect active update and reload only after version or build changes
 - [ ] SET-29 — Show update installation and restart timeout failures
 - [ ] SET-30 — Stop timers and display stopped overlay after explicit quit
+- [ ] SET-31 — Distinguish frontend polling and backend update watcher cadence; auto-update busy condition includes starting/working helpers only
 
 ## 17. Synchronization and automatic behavior (17)
 

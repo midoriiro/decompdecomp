@@ -54,8 +54,10 @@ Default profile disclosure: Default badge, flags or No arguments, function count
 | waiting | waiting | agents try its neighbours when they take them |
 | empty | not checked yet | none |
 
-Removed range appears temporarily with removed label and Revert until subsequent unrelated redraw. Revert restores previous compiler/flags but reopened functions stay open; no restoration of previous matches. Changing selected compiler clears flags; blank flags use defaults. Whole-project fork change reports switched source-file count and files keeping previous compiler because matches need it.
+Removed range appears temporarily with removed label and Revert until subsequent unrelated redraw. Revert restores previous compiler/flags but reopened functions stay open; no restoration of previous matches. Changing selected compiler clears flags; blank flags use defaults. Whole-project fork change follows a job and reports N source file(s) built with it now; optional N file(s) kept theirs (their matches need it). Refresh overview, settings and map after completion (js/steering.js:565–575).
 
 Evidence shows survey running/last run/not run/no map, counts tried and confirmed, alternate compiler stretches and up to 20 newest checks, verification status/ranges/compiler/reason. While checking, poll every 5s with summary=1, reuse cached default/range function lists; fetch full answer after checking ends. Discard response if project/tab changed. Check again now initiates survey. Scope text distinguishes without-source functions counted but not available to agents, unanalysed code and hand-written assembly. About facts include code bytes and folder, repository/layout for forks.
 
 Additional parity: CMP-52–55, PST-26.
+
+Profile action menu closes and restores summary focus before routing any of the four actions; click outside closes it, Escape closes and restores focus (js/steering.js:483–486,927–938). Additional parity: CMP-56–57.

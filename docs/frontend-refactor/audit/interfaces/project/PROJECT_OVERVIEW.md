@@ -31,7 +31,7 @@ Compiler columns fetched separately for non-fork maps after initial map; match b
 
 ## 3. Current claims
 
-now container directly beneath map, no independent panel heading. Excludes autopilot claims; empty when none. Each focusable clickable card: function name, optional source unit, agent label/color for collaboration, instruction count, attempts, score-derived percentage or reading duration before attempts, raw difference score sparkline (lower score is better). Preserve graph and status variants, not a graph of percentage itself. Click / keyboard activation opens inspector. See [PROJECT_AGENTS](PROJECT_AGENTS.md).
+now container directly beneath map, no independent panel heading. Excludes autopilot claims; empty when none. Each focusable clickable card: function name, optional source unit, agent label/color for collaboration, instruction count, attempts, score-derived percentage or reading duration before attempts, raw difference score sparkline (lower score is better). js/agents.js:3–13 filters out null-score attempts (failed compiles); empty SVG if none. X positions are evenly spaced over valid attempts, Y scales raw scores by max(score, 1); line and final dot use work color, match color only when final valid score is zero. Preserve graph and status variants, not a graph of percentage itself. Click / keyboard activation opens inspector. See [PROJECT_AGENTS](PROJECT_AGENTS.md).
 
 ## 4. KPI cards
 
@@ -83,3 +83,5 @@ Recent matches: recentMatches, up to 8 entries, matched status and matched_at re
 Who matched what: board, up to 8 contributors in backend stats order, agent name, matched count only if nonzero, compile count; includes agents, autopilot and user. Empty: Nobody yet. Matches by agents, the autopilot and you show up here. Agents link navigates Agents tab. Do not invent client-side ranking.
 
 Related parity: PRJ-06–23, PRJ-25–27, PRJ-32–39, AGT-03–05, SYN-02–07. Related [FUNCTION_INSPECTOR](../function-inspector/FUNCTION_INSPECTOR.md), [EXPORT_PROJECT](../project-management/EXPORT_PROJECT.md), [PROJECT_AGENTS](PROJECT_AGENTS.md), [PROJECT_SETTINGS](PROJECT_SETTINGS.md).
+
+Additional parity: PRJ-40.

@@ -27,7 +27,7 @@ Folder drop redirects to path dialog with explanation. Multiple files select one
 
 - N64 facts: game code, region, size, format, entry, guessed IDO or GCC/KMC. Other platforms: platform, format, size, game ID or entry/from disc, project layout, compatible symbol files if any.
 - Recommended/beta status and feedback link; PC folder/DLL guidance and romByPath action when applicable.
-- Compiler choice depends on platform, architecture, toolchains and install status; options may be grouped, disabled or automatic. ROM disc image may hide selection and explain automatic detection. Missing compiler note and optional install-all consent; proprietary consent not preselected.
+- Compiler choice depends on platform, architecture, toolchains and install status; options may be grouped, disabled or automatic. ROM disc image may hide selection and explain automatic detection. Missing compiler note and optional install-all consent, checked by default only when none of the missing packs is proprietary. The optional bulk-install checkbox is independent of the required pack consent and does not gate Start decompiling.
 - Scope only where library code can be excluded; defaults to game rather than whole program. Backend-provided platform-specific choices in importOptions (e.g. Xbox link-time code generation).
 - Ownership required; missing proprietary pack consent required where shown; platform import_error disables start. Cancel resets selection. Install pack before import when required.
 - Upload progress switches to analysis job; latest log line shown as step, elapsed timer cleared at finish. Success refreshes project list and routes to project; failure persists details, allows full log retrieval, report copy and retry.
@@ -38,4 +38,9 @@ Normal cards: platform, last activity, color, title, game code/region/compiler o
 
 ## Related interfaces
 
-[IMPORT_PATH](../project-management/IMPORT_PATH.md), [RESTORE](../project-management/RESTORE.md), [REMOVE_MISSING_PROJECT](../project-management/REMOVE_MISSING_PROJECT.md), [JOIN_ROOM](../collaboration-and-forks/JOIN_ROOM.md), [PUBLIC_DECOMPS](PUBLIC_DECOMPS.md), [INSTALL_TOOLCHAIN](../compilers/INSTALL_TOOLCHAIN.md), [SHARED_DIALOG](../application/SHARED_DIALOG.md). Related parity: IMP-01–29, PRJ-24, FRK-02, COL-16. Backend-driven option enumeration and runtime verification remain pending.
+[IMPORT_PATH](../project-management/IMPORT_PATH.md), [RESTORE](../project-management/RESTORE.md), [REMOVE_MISSING_PROJECT](../project-management/REMOVE_MISSING_PROJECT.md), [JOIN_ROOM](../collaboration-and-forks/JOIN_ROOM.md), [PUBLIC_DECOMPS](PUBLIC_DECOMPS.md), [INSTALL_TOOLCHAIN](../compilers/INSTALL_TOOLCHAIN.md), [SHARED_DIALOG](../application/SHARED_DIALOG.md). Related parity: IMP-01–29, PRJ-24, FRK-02, COL-16. Runtime verification remains pending.
+
+## Existing dynamic import options and compiler detection
+Source: js/home.js:190–228,302–304,380–384,423–489; src/decompnet/consoles/xbox/__init__.py:55–58 (repository-relative); tests/test_gui.py:336–379.
+The Xbox ltcg choice is Link-time code generation (/GL, /LTCG), with auto: Detect it from the program (recommended); on: The game was built with it: build units through a harness; off: The game wasn't: build every unit on its own. First option selected. PC 32-bit programs select the Visual C++ pack using Rich Header product/build data or linker version; 64-bit uses its dedicated pack (msvc2015 fallback). Early file drop loads state before identification, so compiler lists and PC pack table are available. Compiler choices filtered by executable target architecture; 32-bit programs do not offer x64-only compilers. All missing console compilers offered for ROM mode, and PS1/PS2/PSP for unidentified PlayStation disc; unsupported compiler options disabled.
+Additional parity: IMP-34–36.

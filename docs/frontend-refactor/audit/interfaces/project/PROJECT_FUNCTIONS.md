@@ -6,11 +6,11 @@ Sources: index.html:286–308; js/function.js:324 onward; js/project.js (setTab/
 
 ## Controls and list
 
-- fnSearch: search by function name, address or file; placeholder includes / shortcut. Search resets visible row limit; no autocomplete/spellcheck.
+- fnSearch: search by function name and hexadecimal address; fork source file included, ROM segment searched only if no name/address results among filtered rows; placeholder includes / shortcut. Search resets visible row limit; no autocomplete/spellcheck.
 - fnFilter: All, To do, Working, Tried, Matched, Polished, ★ First; each has count and selected radio state. First and star column/hint only when priorities supported; fallback to All when unavailable.
 - starHint: agents take starred functions before others.
 - fnRows: focusable rows; click or Enter opens inspector; selected function highlighted. Star button toggles priority independently without opening inspector; aria-pressed, label/title, filled/empty star. Available for eligible open functions or already starred rows.
-- fnShown and fnMore: displayed count or shown/total; Show more increases row limit and hides at end. Empty search and no-starred-functions messages distinct.
+- fnShown and fnMore: displayed count or shown/total; Initially 200 rows; Show more adds 500 rows and hides at end. Empty search and no-starred-functions messages distinct.
 
 ## Table columns
 
@@ -26,6 +26,8 @@ Sources: index.html:286–308; js/function.js:324 onward; js/project.js (setTab/
 | Last checked | last_checked | Relative date of last candidate check including errors; exact timestamp tooltip |
 | Status | status | Status rank |
 
-Click sortable header to sort; repeated click reverses direction. New numeric/score/date sort descending, other columns ascending; tie-break by map index. Sorted/descending styling. Relative dates refreshed every 15 seconds on visible Functions view without rebuilding rows. Status variants: to do, tried, working (agent name when known), matched (matched-by tooltip), polished, set aside, not C. Search and filter changes reset limit; project opening resets query/filter/limit.
+Click sortable header to sort; repeated click reverses direction. New numeric/score/date sort descending, other columns ascending; tie-break by map index in the current direction. Initial sort map index ascending. Status ascending: working, tried, to do, matched (including polished), set aside (including not C). Missing date shows Never; relative dates in seconds/minutes/hours/days. Sorted/descending styling. Relative dates refreshed every 15 seconds on visible Functions view without rebuilding rows. Status variants: to do, tried, working (agent name when known), matched (matched-by tooltip), polished, set aside, not C. Search and filter changes reset limit; project opening resets query/filter/limit.
 
 Related parity: FNC-01–12, FNC-16–17, FNC-35–38. See [FUNCTION_INSPECTOR](../function-inspector/FUNCTION_INSPECTOR.md).
+
+Additional parity: FNC-45–46. Existing regression: tests/test_gui.py (search name/address before segment).

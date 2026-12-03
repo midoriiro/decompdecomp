@@ -9,3 +9,5 @@ Inline progress inside profile disclosure: Only exact byte matches move to the p
 Completion message: N moved to default · N kept their settings · N busy/shared-address skips · N comparisons; toast on same project (match style if changed). Error message in card. Finish clears running, rerenders and reloads compiler answer when same slug. This is a mutating cleanup, not a read-only test.
 
 Parity: CMP-34, CMP-37, CMP-45.
+
+Menu behavior common to all four profile actions: close menu and focus its summary before dispatch; outside click closes, Escape closes and restores focus (js/steering.js:483–486,927–938; tests/gui_compiler_groups.js:59–78). Additional parity: CMP-56.
