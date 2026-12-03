@@ -376,7 +376,7 @@ Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/dec
 Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
 - [ ] PST-01 — Limit scope to game's own code
-- [ ] PST-02 — Extend scope to whole program
+- [ ] PST-02 — Extend scope to whole program, automatically analysing previously unanalysed code when available while preserving existing matches, notes and names
 - [ ] PST-03 — Analyze unanalysed functions
 - [ ] PST-04 — Reimport game
 - [ ] PST-05 — Recheck existing functions
