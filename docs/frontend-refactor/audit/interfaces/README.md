@@ -2,9 +2,9 @@
 
 Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
 
-Status: **5/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
+Status: **6/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
 
-Interfaces are reviewed one section at a time; these files are starting points, not final reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
+Interfaces are reviewed one section at a time. Individual interface files contain interface documentation only; review progress and checklists belong in this index, FEATURES.md and ROADMAP.md, not individual reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
 
 ## Section review checklist
 
@@ -39,13 +39,15 @@ Interfaces are reviewed one section at a time; these files are starting points, 
   - [COMPILERS_TOOLS.md](COMPILERS_TOOLS.md)
   - [SETTINGS.md](SETTINGS.md)
   - [LOCAL_TOOLCHAIN.md](LOCAL_TOOLCHAIN.md)
-- [ ] **Project management**
+- [x] **Project management** — static review accepted
   - [IMPORT_PATH.md](IMPORT_PATH.md)
   - [RESTORE.md](RESTORE.md)
   - [REMOVE_MISSING_PROJECT.md](REMOVE_MISSING_PROJECT.md)
   - [RENAME_PROJECT.md](RENAME_PROJECT.md)
   - [REMOVE_PROJECT.md](REMOVE_PROJECT.md)
   - [EXPORT_PROJECT.md](EXPORT_PROJECT.md)
+  - [REIMPORT_PROJECT.md](REIMPORT_PROJECT.md)
+  - [SAVE_PROJECT.md](SAVE_PROJECT.md)
 - [ ] **Collaboration and forks**
   - [COLLABORATION.md](COLLABORATION.md)
   - [JOIN_ROOM.md](JOIN_ROOM.md)

@@ -36,3 +36,5 @@ installedCompilerTest disclosure (hidden for forks), compilerRunState. Local sav
 | Remove project | deleteBtn | Danger zone; opens [REMOVE_PROJECT](REMOVE_PROJECT.md), keep/delete folder choice |
 
 Related parity: CMP-01–41, PST-01–12, PRJ-05, PRJ-14. See [COMPILER_PROFILE_TEST](COMPILER_PROFILE_TEST.md), [COMPILER_RESULTS](COMPILER_RESULTS.md), [SHARED_DIALOG](SHARED_DIALOG.md).
+
+Detailed workflows: [REIMPORT_PROJECT](REIMPORT_PROJECT.md), [SAVE_PROJECT](SAVE_PROJECT.md).

@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**438 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**450 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -30,7 +30,7 @@ Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/
 - [ ] NAV-20 — Confirm closing while work is active
 - [ ] NAV-21 — Track asynchronous jobs and errors
 
-## 2. Project creation and import (29)
+## 2. Project creation and import (33)
 
 Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -63,6 +63,10 @@ Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS 
 - [ ] IMP-27 — Track and cancel restoration
 - [ ] IMP-28 — Detect and remove missing-project records
 - [ ] IMP-29 — Notice for migration of old MCP configurations
+- [ ] IMP-30 — Pick local game file or folder using native chooser and preserve path input on cancellation
+- [ ] IMP-31 — Retain restore form and reconnect to an existing restore job
+- [ ] IMP-32 — Cancel restore even before job ID arrives and resume polling after failure
+- [ ] IMP-33 — Report restored matches and matches lost, then open restored project
 
 ## 3. Projects, progress and maps (39)
 
@@ -313,7 +317,7 @@ Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/dec
 - [ ] CMP-40 — Navigate to affected functions
 - [ ] CMP-41 — Recheck configurations
 
-## 10. Project settings, saves and export (17)
+## 10. Project settings, saves and export (25)
 
 Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -331,9 +335,17 @@ Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS
 - [ ] PST-12 — Confirm deletion
 - [ ] PST-13 — Export source code
 - [ ] PST-14 — Track export
-- [ ] PST-15 — Open exported folder
+- [ ] PST-15 — Open project folder from source/export dialog
 - [ ] PST-16 — Measure matches with objdiff for forks
 - [ ] PST-17 — Rebuild and compare game for supported projects
+- [ ] PST-18 — Display prior export time, path, C function counts and new matches since export
+- [ ] PST-19 — Distinguish successful export from identical rebuild and show last diagnostic
+- [ ] PST-20 — Copy rebuild command after identical export
+- [ ] PST-21 — Notify export outcome after dialog closes
+- [ ] PST-22 — Display fork source origin and rebuild comparison including end-padding variant
+- [ ] PST-23 — Reimport via native file picker and confirmation, with progress and retained-match result
+- [ ] PST-24 — Save closest unmatched attempts for forks separately from normal progress
+- [ ] PST-25 — Preserve save form per project and ignore results for departed project
 
 ## 11. Collaboration (24)
 

@@ -1,24 +1,9 @@
-# Rename project dialog
+# Rename project
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: js/steering.js:151–168; index.html (phRename).
 
-## Source anchors
+Entry pencil next to project title. Dialog Rename this project. Name input renameText maxlength 80, current title prefilled and selected on open. Explanation Only the name it shows by changes; its folder and history stay as they are. Rename button renameGo or Enter invokes POST /api/title with slug and raw input title; no additional frontend validation or busy lock. Success replaces S.ov, rerenders header, closes dialog and reloads navigation. Error toast, dialog remains. Cancel closes without mutation. See [PROJECT](PROJECT.md).
 
-js/steering.js:152 onward
-
-Related parity domains in [FEATURES.md](../FEATURES.md): PRJ. Exact IDs to be mapped during detailed review.
-
-## Initial scope
-
-Name field, validation, save/cancel and error states.
-
-## Detailed review checklist
-
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Parity: PRJ-04.

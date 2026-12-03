@@ -1,24 +1,9 @@
-# Remove project dialog
+# Remove project
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html:472–476; js/steering.js:912–925.
 
-## Source anchors
+Entry project Settings danger zone Remove project… (deleteBtn). Dialog Remove project names current project and warns matched functions and notes are deleted. delFiles checkbox unchecked by default: Also delete the project folder (your ROM copy and exported sources in it). Remove (delGo) POST /api/delete slug/files boolean; no second typed-name confirmation or explicit busy lock in inspected handler. Success closes dialog, loads navigation and routes home. Error toast, dialog remains. Cancel closes without mutation. Missing-folder variant in [REMOVE_MISSING_PROJECT](REMOVE_MISSING_PROJECT.md).
 
-js/steering.js:913 onward
-
-Related parity domains in [FEATURES.md](../FEATURES.md): PST. Exact IDs to be mapped during detailed review.
-
-## Initial scope
-
-Confirmation and optional folder deletion, cancellation and errors.
-
-## Detailed review checklist
-
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Parity: PST-10–12.
