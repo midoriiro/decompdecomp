@@ -1,24 +1,15 @@
 # Global Agents & Models page
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html:480–507; js/pages.js:1–145; js/base.js (agent detection).
 
-## Source anchors
+## Page structure
 
-index.html:480–507; js/pages.js; js/prompt-settings.js; js/tool-settings.js
+agentsPage / Your AI agents. Five disclosures: Agent apps on this computer (open), Agent prompts (closed), Agent tools & usage (closed), Connect another AI tool with MCP (closed), Models with an API key (open). Dynamic disclosure summaries for installed apps/detection, overrides, enabled tools, connections, saved endpoints. Refresh actions in apps/tools summaries prevent default disclosure toggle. Initial loading text and asynchronous state loading.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): MDL, MCP. Exact IDs to be mapped during detailed review.
+## Application cards
 
-## Initial scope
+agList excludes built-in API agent types. Each card shows name/vendor, installed marker or Install button (disabled for missing prerequisite). Installed facts: version/checking/unknown, default model or app's own, model count or any you type; model disclosure with chips and note tooltips, sign-in guidance. Uninstalled: prerequisite explanation, manual command and Copy. Installation log, busy/error/success and reload. agRefresh disabled while refreshing. Additional accounts disclosure only for supported apps; see [AGENT_ACCOUNT](AGENT_ACCOUNT.md).
 
-Agent apps, accounts, global prompts, global tool policies/usage, manual MCP and API endpoints. Audit each disclosure and dynamic form independently.
-
-## Detailed review checklist
-
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Other panels: [GLOBAL_PROMPTS](GLOBAL_PROMPTS.md), [GLOBAL_AGENT_TOOLS](GLOBAL_AGENT_TOOLS.md), [MANUAL_MCP](MANUAL_MCP.md), [API_ENDPOINTS](API_ENDPOINTS.md). Parity: MDL-01–06, MDL-27, MCP.

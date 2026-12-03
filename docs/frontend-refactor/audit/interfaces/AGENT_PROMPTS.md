@@ -1,24 +1,9 @@
 # Individual agent prompts dialog
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: js/prompt-settings.js.
 
-## Source anchors
+Entry from session Prompts link; title Prompts · session label. Uses shared form documented in [GLOBAL_PROMPTS](GLOBAL_PROMPTS.md). Each field inherits global defaults when unchecked, Custom override when checked, disabled inherited textarea; placeholders or literal-instructions guidance. Save prompts, Preview, Use global defaults (saves empty overrides), Close. Preview contains APP INSTRUCTIONS and INITIAL PROMPT with project/continuation context. Changes apply next session. App instructions are not CLI provider internal system prompt. Loading/saving/error log, disabled actions while pending, preserve expanded sections; success toast and reload. Backend supplies field labels, keys, values and placeholders; exact dynamic fields to verify in API audit.
 
-js/prompt-settings.js:53 onward
-
-Related parity domains in [FEATURES.md](../FEATURES.md): MCP, AGT. Exact IDs to be mapped during detailed review.
-
-## Initial scope
-
-Overrides, inheritance, preview and save/error states; audit every field.
-
-## Detailed review checklist
-
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Parity: MCP-02–06, MCP-21–22.

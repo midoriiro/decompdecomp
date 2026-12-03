@@ -1,24 +1,19 @@
-# Agent account dialog
+# Agent accounts
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: js/pages.js (renderAgentAccounts, openAgentAccount).
 
-## Source anchors
+## Account list
 
-js/pages.js:93 onward
+Additional accounts disclosure per supported agent. Default sign-in (existing login), configured account rows with label, usage or No recorded usage yet, chevron opens details; + Add account opens creation.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): MDL. Exact IDs to be mapped during detailed review.
+## Add account
 
-## Initial scope
+Account label input max 80 characters, no autocomplete; label local only. Optional existing configuration directory disclosure, absolute path input; blank creates separate sign-in. Credentials remain with agent application. Add account / Cancel, inline errors, disable submitted button. Conditional Removed accounts’ usage disclosure lists removed labels with recorded tokens and reported cost. Successful add opens new account details if drawer still current.
 
-Add/edit/remove account, label, directory, usage and errors; audit exact account capabilities.
+## Existing account
 
-## Detailed review checklist
+Editable label, Save label; copyable terminal sign-in command, /login and /status guidance; configuration directory display. Usage of finished sessions across projects: tokens and estimated reported cost, not bill or remaining subscription allowance. Remove account and stop its helpers; login files and usage retained. Successful remove closes current dialog, rename reopens details; updates account list; stale save must not reopen replaced drawer. Error displayed inline.
 
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Parity: MDL-06–12, MDL-25–26.

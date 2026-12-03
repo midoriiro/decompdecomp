@@ -1,24 +1,26 @@
 # Agent launcher
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html (launchPop); js/agents.js:193–590.
 
-## Source anchors
+## Popover and task selection
 
-index.html:189; js/agents.js:310 onward
+Start agents / Add agents in project header opens launchPop and focuses first control; outside click, Escape and navigation close it, Escape restores trigger focus. Agent type tiles are backend-driven, recommended first, with version/vendor or not installed status. Uninstalled variant has prerequisites, copyable installation command, Install it for me (disabled when dependency missing), Installed it already? Look again, documentation link, sign-in instructions and installation log.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): LCH. Exact IDs to be mapped during detailed review.
+What they do radio group appears only when at least half the counted C functions match: Decompile or Polish matched code, explanatory text; otherwise task resets to decompile.
 
-## Initial scope
+## Model and account selection
 
-Agent type, install/detect, model(s), endpoint(s), account, effort, task, count and functions per session, start validation. Audit every provider-dependent control.
+- CLI: Model select with default (account default if applicable), offered models and notes, recent models (up to eight), Multiple models, Another model…; custom input or checkbox list. When CLI offers no list, manual Add model in multiple mode.
+- Account field only for installed agent supporting accounts: Default sign-in, configured accounts, removed-account placeholder and guidance to manage accounts/start separate group.
+- API: saved endpoint checkboxes show name, model, host and concurrency cap; Manage endpoints, Add one, Back to your endpoints. Compact new-endpoint form uses Provider, Model, API address, API key only; saves endpoint before starting. See [API_ENDPOINTS](API_ENDPOINTS.md).
+- API model list fetched per selected endpoint; default model, endpoint/model pairs, Multiple models, Another model…; manual model entry and Add model to selected endpoints when multiple; missing list message. Deselecting endpoint removes its selected models; single custom model uses selected endpoint.
+- Effort only if agent supports it: Model's default and backend-supported minimal/low/medium/high/xhigh/max options. Invalid remembered effort falls back; CLI single model requires model to set effort.
+- Restore saved launcher choice when valid; recommended fallback, discard deleted endpoints/models; cache model selection by agent kind while switching.
 
-## Detailed review checklist
+## Count, validation and launch
 
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+How many stepper 1–8; Functions per session numeric 1–20, global default unless override. Multiple models multiply count by selected models; maximum 24 per launch, dynamic label and disabled button when exceeded or no models selected. Multiple endpoints without multiple models distribute count across endpoints. Validate required model/endpoint; disable launch during start request, error toast and reenable. On success save launcher settings/recent model, close popover, toast task-specific message, refresh project/sidebar.
+
+Parity: LCH-01–25. Related [AGENTS_MODELS](AGENTS_MODELS.md), [AGENT_ACCOUNT](AGENT_ACCOUNT.md).

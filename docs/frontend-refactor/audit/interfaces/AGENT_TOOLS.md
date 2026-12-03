@@ -1,24 +1,9 @@
 # Individual agent tools dialog
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: js/tool-settings.js; js/tool-catalog.js.
 
-## Source anchors
+Entry from session Tools link, title Tools · session label, Close. Same catalog/presets as [GLOBAL_AGENT_TOOLS](GLOBAL_AGENT_TOOLS.md), scoped to helper ID. Counts across all agents on this computer. Required tools and globally disabled tools cannot be toggled (disabled globally marker); agent may disable additional optional tools only. Preset replaces optional toggles for this scope. Immediate toggle save, revert checkbox on failure; preset reload; loading/saving/error log, next session or MCP reconnect applies tool list. Cached calls to disabled tools rejected immediately (global page explanation).
 
-js/tool-settings.js:51 onward; js/tool-catalog.js
-
-Related parity domains in [FEATURES.md](../FEATURES.md): MCP, AGT. Exact IDs to be mapped during detailed review.
-
-## Initial scope
-
-Individual policy, global restrictions, required tools and usage counts. Audit catalog and states.
-
-## Detailed review checklist
-
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Parity: MCP-07–09, MCP-12–14, MCP-23–25.

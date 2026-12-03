@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**400 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**416 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -200,7 +200,7 @@ Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, J
 - [ ] AGT-31 — Access per-agent prompt settings
 - [ ] AGT-32 — Access per-agent tool settings
 
-## 7. Agent launcher (21)
+## 7. Agent launcher (25)
 
 Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -225,6 +225,10 @@ Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] LCH-19 — Validate launch parameters and limits
 - [ ] LCH-20 — Launch multiple agents concurrently
 - [ ] LCH-21 — Display launch errors
+- [ ] LCH-22 — Offer polishing only when at least half of counted C functions match
+- [ ] LCH-23 — Remember up to eight recent CLI models and restore launcher selection
+- [ ] LCH-24 — Preserve model choices when switching agent kinds
+- [ ] LCH-25 — Distinguish model multiplication from endpoint distribution and enforce launch limits
 
 ## 8. Decompilation steering (20)
 
@@ -369,7 +373,7 @@ Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] FRK-15 — Create source files for uncovered functions
 - [ ] FRK-16 — Initial progress measurement with objdiff
 
-## 13. Agent and model configuration (24)
+## 13. Agent and model configuration (28)
 
 Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -397,8 +401,12 @@ Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`)
 - [ ] MDL-22 — Configure endpoint name
 - [ ] MDL-23 — Configure context size
 - [ ] MDL-24 — Configure maximum concurrent sessions
+- [ ] MDL-25 — Show removed accounts' recorded usage
+- [ ] MDL-26 — Copy account-specific sign-in command and retain login files on removal
+- [ ] MDL-27 — Show application version, default model, offered models and prerequisite variants
+- [ ] MDL-28 — Populate model and API address when changing provider preset
 
-## 14. Prompts, tools and MCP (20)
+## 14. Prompts, tools and MCP (28)
 
 Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -422,6 +430,14 @@ Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under 
 - [ ] MCP-18 — View existing connections
 - [ ] MCP-19 — Refresh manual connections
 - [ ] MCP-20 — View tools available for connection
+- [ ] MCP-21 — Restore built-in or global prompt defaults
+- [ ] MCP-22 — Show placeholder guidance and disable inherited prompt editing
+- [ ] MCP-23 — Apply tool presets per scope
+- [ ] MCP-24 — Display enabled tool count and definition character totals
+- [ ] MCP-25 — Display per-task call counts and tool parameter details
+- [ ] MCP-26 — Revoke manual MCP connection
+- [ ] MCP-27 — Show one-time bearer configuration and copyable client instructions
+- [ ] MCP-28 — Display local MCP server transport, port and copyable URL
 
 ## 15. Toolchain management (14)
 

@@ -2,7 +2,7 @@
 
 Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
 
-Status: **3/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
+Status: **4/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
 
 Interfaces are reviewed one section at a time; these files are starting points, not final reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
 
@@ -25,12 +25,16 @@ Interfaces are reviewed one section at a time; these files are starting points, 
   - [FUNCTION_DEEP_PERMUTER.md](FUNCTION_DEEP_PERMUTER.md)
   - [FUNCTION_HISTORY.md](FUNCTION_HISTORY.md)
   - [FUNCTION_SET_ASIDE.md](FUNCTION_SET_ASIDE.md)
-- [ ] **Agents and models**
+- [x] **Agents and models** — static review accepted
   - [AGENT_LAUNCHER.md](AGENT_LAUNCHER.md)
   - [AGENTS_MODELS.md](AGENTS_MODELS.md)
   - [AGENT_ACCOUNT.md](AGENT_ACCOUNT.md)
   - [AGENT_PROMPTS.md](AGENT_PROMPTS.md)
   - [AGENT_TOOLS.md](AGENT_TOOLS.md)
+  - [API_ENDPOINTS.md](API_ENDPOINTS.md)
+  - [MANUAL_MCP.md](MANUAL_MCP.md)
+  - [GLOBAL_PROMPTS.md](GLOBAL_PROMPTS.md)
+  - [GLOBAL_AGENT_TOOLS.md](GLOBAL_AGENT_TOOLS.md)
 - [ ] **Global settings**
   - [COMPILERS_TOOLS.md](COMPILERS_TOOLS.md)
   - [SETTINGS.md](SETTINGS.md)
