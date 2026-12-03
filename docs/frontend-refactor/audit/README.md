@@ -10,7 +10,7 @@ Planned reports (create as each audit task is performed):
 | [interfaces/](interfaces/README.md) | Individual interface reports and review checklist |
 | [JAVASCRIPT.md](JAVASCRIPT.md) | Responsibilities and dependencies |
 | [STYLES.md](STYLES.md) | CSS and themes |
-| `API.md` | Backend API contracts |
+| [API.md](API.md) | Backend API contracts |
 | `STATE.md` | State management |
 | `SYNC.md` | Polling, timers and events |
 | `PERSISTENCE.md` | Local and server persistence |
