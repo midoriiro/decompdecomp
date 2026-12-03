@@ -2,9 +2,9 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**473 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**488 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
-## 1. Navigation and cross-cutting features (21)
+## 1. Navigation and cross-cutting features (31)
 
 Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -29,6 +29,16 @@ Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/
 - [ ] NAV-19 — Keyboard shortcuts and focus management
 - [ ] NAV-20 — Confirm closing while work is active
 - [ ] NAV-21 — Track asynchronous jobs and errors
+- [ ] NAV-22 — Initialize notification cursor without replaying historical events as live news
+- [ ] NAV-23 — Group project events within 30 seconds and merge autopilot summaries
+- [ ] NAV-24 — Expand grouped match links and persist cleared notification history
+- [ ] NAV-25 — Preserve ordinary and event toast duration, limits and live grouping
+- [ ] NAV-26 — Reposition toasts around launcher and drawers
+- [ ] NAV-27 — Restore drawer focus and preserve Escape priority and scroll lock
+- [ ] NAV-28 — Distinguish native window close from explicit quit with tray guidance
+- [ ] NAV-29 — Restore initial disabled control states after jobs and guard replaced panels
+- [ ] NAV-30 — Show persistent job error summary, deduplicated log details and copy log action
+- [ ] NAV-31 — Open prefilled issue and copy version/source/system/page and recent log separately
 
 ## 2. Project creation and import (33)
 
@@ -510,7 +520,7 @@ Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS un
 - [ ] TLS-20 — Distinguish single installation dialog, bulk notification flow and import-time installation
 - [ ] TLS-21 — Report bulk compiler draft-test results after installation
 
-## 16. Global settings and updates (25)
+## 16. Global settings and updates (30)
 
 Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -539,6 +549,11 @@ Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS un
 - [ ] SET-23 — Display host platform, license, attribution and source links
 - [ ] SET-24 — Hide update controls for development copies and show git pull guidance
 - [ ] SET-25 — Display update source and short branch commit, manual-check status and conditional update action
+- [ ] SET-26 — Show release or branch update details, optional notes/link and applicability reason
+- [ ] SET-27 — Persist per-version/commit update deferral separately from ordinary dismissal
+- [ ] SET-28 — Reconnect active update and reload only after version or build changes
+- [ ] SET-29 — Show update installation and restart timeout failures
+- [ ] SET-30 — Stop timers and display stopped overlay after explicit quit
 
 ## 17. Synchronization and automatic behavior (17)
 

@@ -2,7 +2,7 @@
 
 Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
 
-Status: **8/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
+Status: **9/9 sections reviewed**. All sections statically reviewed; runtime verification remains pending.
 
 Interfaces are reviewed one section at a time. Individual interface files contain interface documentation only; review progress and checklists belong in this index, FEATURES.md and ROADMAP.md, not individual reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
 
@@ -64,10 +64,14 @@ Interfaces are reviewed one section at a time. Individual interface files contai
   - [LINUX_RUNNER.md](LINUX_RUNNER.md)
   - [COMPILER_COMPARISON.md](COMPILER_COMPARISON.md)
   - [COMPILER_PROFILE_COMPARE.md](COMPILER_PROFILE_COMPARE.md)
-- [ ] **Application and cross-cutting interfaces**
+- [x] **Application and cross-cutting interfaces** — static review accepted
   - [UPDATE_AVAILABLE.md](UPDATE_AVAILABLE.md)
   - [SWITCH_SOURCE.md](SWITCH_SOURCE.md)
   - [UPDATING.md](UPDATING.md)
   - [CLOSE_APPLICATION.md](CLOSE_APPLICATION.md)
   - [NOTIFICATIONS.md](NOTIFICATIONS.md)
   - [SHARED_DIALOG.md](SHARED_DIALOG.md)
+  - [APPLICATION_STOPPED.md](APPLICATION_STOPPED.md)
+  - [TOASTS.md](TOASTS.md)
+  - [JOB_PROGRESS.md](JOB_PROGRESS.md)
+  - [BUG_REPORT.md](BUG_REPORT.md)
