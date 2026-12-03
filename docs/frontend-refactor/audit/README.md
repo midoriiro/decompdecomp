@@ -11,7 +11,7 @@ Planned reports (create as each audit task is performed):
 | [JAVASCRIPT.md](JAVASCRIPT.md) | Responsibilities and dependencies |
 | [STYLES.md](STYLES.md) | CSS and themes |
 | [API.md](API.md) | Backend API contracts |
-| `STATE.md` | State management |
+| [STATE.md](STATE.md) | State management |
 | `SYNC.md` | Polling, timers and events |
 | `PERSISTENCE.md` | Local and server persistence |
 | `DEPENDENCIES.md` | External dependencies |
