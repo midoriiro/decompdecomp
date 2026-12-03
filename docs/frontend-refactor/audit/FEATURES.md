@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**450 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**461 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -347,7 +347,7 @@ Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS
 - [ ] PST-24 — Save closest unmatched attempts for forks separately from normal progress
 - [ ] PST-25 — Preserve save form per project and ignore results for departed project
 
-## 11. Collaboration (24)
+## 11. Collaboration (29)
 
 Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -375,19 +375,24 @@ Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/
 - [ ] COL-22 — Leave room
 - [ ] COL-23 — View remote agents
 - [ ] COL-24 — Handle collaboration errors
+- [ ] COL-25 — Restore previously shared room while keeping members and distinguish tunnel/address restart behavior
+- [ ] COL-26 — Display member online state, agent names, matched counts and up to three working functions
+- [ ] COL-27 — Refresh host/guest room panels at distinct intervals and preserve focused input
+- [ ] COL-28 — Validate invitation shape and participant name with contextual feedback
+- [ ] COL-29 — Cover guest project during waiting, exclusion and synchronization, then refresh map
 
-## 12. Community projects and forks (16)
+## 12. Community projects and forks (22)
 
 Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
 - [ ] FRK-01 — Public decompilation repository-entry page (no browsable catalog in the current GUI)
-- [ ] FRK-02 — Import from GitHub URL
+- [ ] FRK-02 — Import from supported HTTPS Git repository URL
 - [ ] FRK-03 — Inspect repository
 - [ ] FRK-04 — Display project's AI policy
 - [ ] FRK-05 — Confirm fork conditions
 - [ ] FRK-06 — Create local fork
 - [ ] FRK-07 — Identify required files
-- [ ] FRK-08 — Select or upload game
+- [ ] FRK-08 — Select local game file for fork setup
 - [ ] FRK-09 — Use local path
 - [ ] FRK-10 — Search ROM library
 - [ ] FRK-11 — Set up and build project
@@ -396,6 +401,12 @@ Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] FRK-14 — Retry project check
 - [ ] FRK-15 — Create source files for uncovered functions
 - [ ] FRK-16 — Initial progress measurement with objdiff
+- [ ] FRK-17 — Validate supported HTTPS repository address formats with contextual reasons
+- [ ] FRK-18 — Distinguish loading, missing, unreadable and AI-policy variants and conditional consent
+- [ ] FRK-19 — Display layout, version, expected path and valid original ROM hashes
+- [ ] FRK-20 — Preserve typed ROM path on library search and ignore stale search results
+- [ ] FRK-21 — Offer retry setup when verified ROM already exists in project
+- [ ] FRK-22 — Provide manual setup steps, copyable terminal command and optional README excerpt
 
 ## 13. Agent and model configuration (28)
 
