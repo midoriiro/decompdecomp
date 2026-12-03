@@ -35,7 +35,7 @@ Agent count: local sessions in starting/working/waiting plus unique outside clai
 
 ## 3. Progress and counters
 
-- phBar width = codePct(ov), phPct formatted pctNum, label % of code. Byte-based progress differs from function count.
+- phBar width = codePct(ov), phPct formatted pctNum, label % of code. Byte-based progress differs from function count. Shared helpers in js/base.js:49–57: codeBytes = max(0, (bytes || 0) - (set_aside_bytes || 0)); codePct = 100 * (matched_bytes || 0) / codeBytes, or zero when denominator zero. cFunctions = (functions || 0) - (set_aside || 0). pctNum displays two decimal places below 10%, one otherwise; use the unrounded percentage for meter width. The same helpers drive the sidebar and Overview.
 - phSub order: matched / cFunctions(ov) functions; readable count only if nonzero; fork linked percentage only if measures.complete_code_percent exists; compile count (zero allowed); matched today only when S.today nonzero.
 - matched today is the count of matched functions whose matched_at exceeds now minus 86400 seconds, not a calendar day. Computed on renderProgress from map data.
 - readable tooltip: matched functions renamed, typed and commented by agents, still matching byte for byte. Unready fork replaces detail text with set up the project to start.
@@ -86,4 +86,4 @@ Open project resets project-local state, fetches overview, handles missing direc
 
 Related reports: [PROJECT_OVERVIEW](PROJECT_OVERVIEW.md), [PROJECT_FUNCTIONS](PROJECT_FUNCTIONS.md), [PROJECT_AGENTS](PROJECT_AGENTS.md), [PROJECT_SETTINGS](PROJECT_SETTINGS.md), [AGENT_LAUNCHER](../agents-and-models/AGENT_LAUNCHER.md), [RENAME_PROJECT](../project-management/RENAME_PROJECT.md), [EXPORT_PROJECT](../project-management/EXPORT_PROJECT.md), [INSTALL_TOOLCHAIN](../compilers/INSTALL_TOOLCHAIN.md).
 
-Parity: PRJ-01–06, PRJ-09, PRJ-13, PRJ-24, PRJ-28–31, FRK-15, COL, SYN.
+Parity: PRJ-41, PRJ-01–06, PRJ-09, PRJ-13, PRJ-24, PRJ-28–31, FRK-15, COL, SYN.

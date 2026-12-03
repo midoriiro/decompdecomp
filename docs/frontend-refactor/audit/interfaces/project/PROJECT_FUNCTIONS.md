@@ -20,7 +20,7 @@ Sources: index.html:286–308; js/function.js:324 onward; js/project.js (setTab/
 | Address / File | vram (map index i) | Hex address or source unit for fork |
 | Function | name | Symbol name |
 | Instructions | insns | Instruction count |
-| Best | best | 100% for match; score percentage or dash |
+| Best | best | 100% for match; otherwise shared floored score percentage (see [FUNCTION_INSPECTOR](../function-inspector/FUNCTION_INSPECTOR.md)) or dash if no best |
 | Tries | attempts | Compile attempts, zero when none |
 | Last improved | last_improved | Relative date of last best-score improvement; exact timestamp tooltip |
 | Last checked | last_checked | Relative date of last candidate check including errors; exact timestamp tooltip |
@@ -30,4 +30,4 @@ Click sortable header to sort; repeated click reverses direction. New numeric/sc
 
 Related parity: FNC-01–12, FNC-16–17, FNC-35–38. See [FUNCTION_INSPECTOR](../function-inspector/FUNCTION_INSPECTOR.md).
 
-Additional parity: FNC-45–46. Existing regression: tests/test_gui.py (search name/address before segment).
+Additional parity: FNC-45–48. Existing regression: tests/test_gui.py (search name/address before segment).

@@ -21,6 +21,14 @@ Sources: index.html:535–621; js/function.js:1–323; js/deep-permuter.js (fnEx
 | Tabs | data-ftab | Diff, Edit (code), Deep permuter, History; selected styling and aria-selected |
 | Search state | deepTabState | Running suffix while local search active |
 
+## Shared function-score presentation
+
+Source: js/base.js:46–63; js/function.js:32–39,73–75,371–374.
+
+For raw difference scores (as used in the map tooltip, function table, inspector badge and current claim cards), pctOf returns null for a missing best score, otherwise max(0, 1 - best / max(1, instruction_count * 100)). pctText floors to a whole percent below 99%, and floors to one decimal place from 99% upwards: e.g. 99.96% becomes 99.9%, not 100%. A matched table row instead displays 100% explicitly. The Diff summary uses the server-supplied percent and identifies byte-identical only if percent is 100 and score is zero; it does not recalculate with pctOf. Fork metadata uses the server's match_percent, floors to one decimal below 100 and displays 100 at or above 100. No best score is distinct from a zero score: noBest displays "not started" only with zero attempts, otherwise "N compile(s), no best yet". This includes failed attempts and attempts not retained as best. Hexadecimal addresses above 32 bits retain all their digits; minimum eight uppercase hexadecimal digits with 0x prefix.
+
+Additional parity: FNC-47–48.
+
 ## Lifecycle and keyboard
 
 Entry points include map cells, function list, active claim cards, activity feed, recent matches, cross-references and compiler function links. Open selects map/table function, fetches details, updates all panes. New function resets selected tab, diff choice/cache and dirty editor state; repeat opening retains state. Initial tab is Edit for matched/no compile history, otherwise Diff. Refresh retains explicit tab choice; background refresh does not overwrite dirty editor. First-load errors toast; refresh has single-flight guard and checks function name. Do not treat these guards as a comprehensive concurrency guarantee.

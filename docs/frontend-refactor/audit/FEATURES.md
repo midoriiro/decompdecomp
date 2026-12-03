@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**526 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**530 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (44)
 
@@ -94,7 +94,7 @@ Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS 
 - [ ] IMP-35 — Display existing Xbox LTCG import choices with detection default
 - [ ] IMP-36 — Detect PC compiler pack from Rich Header or linker and filter architecture even on early drop
 
-## 3. Projects, progress and maps (40)
+## 3. Projects, progress and maps (42)
 
 Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -138,8 +138,10 @@ Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/s
 - [ ] PRJ-38 — Display distinct autopilot, twins and automatic permuter phases and result variants
 - [ ] PRJ-39 — Preserve recent matches and contributor list limits, ordering and empty states
 - [ ] PRJ-40 — Exclude failed attempts from raw-score sparkline and color final zero score as match
+- [ ] PRJ-41 — Calculate project progress using code bytes and C function counts excluding set-aside code; preserve percent precision
+- [ ] PRJ-42 — Show reading duration when active claim has no best score, including attempted claims without a best
 
-## 4. Functions and code inspector (46)
+## 4. Functions and code inspector (48)
 
 Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -189,6 +191,8 @@ Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`
 - [ ] FNC-44 — Prompt for optional set-aside reason with default and cancellation
 - [ ] FNC-45 — Search ROM segments only after no name/address hit; include source file directly for forks
 - [ ] FNC-46 — Preserve 200 initial rows, 500 more, missing dates and status ordering
+- [ ] FNC-47 — Preserve raw-score percentage formula and floor display precision without rounding nonmatches to 100%; keep server-supplied diff and fork values distinct
+- [ ] FNC-48 — Distinguish no best from zero score and preserve full hexadecimal addresses above 32 bits
 
 ## 5. Deep Permuter (13)
 

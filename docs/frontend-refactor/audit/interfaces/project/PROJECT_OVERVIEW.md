@@ -31,12 +31,12 @@ Compiler columns fetched separately for non-fork maps after initial map; match b
 
 ## 3. Current claims
 
-now container directly beneath map, no independent panel heading. Excludes autopilot claims; empty when none. Each focusable clickable card: function name, optional source unit, agent label/color for collaboration, instruction count, attempts, score-derived percentage or reading duration before attempts, raw difference score sparkline (lower score is better). js/agents.js:3–13 filters out null-score attempts (failed compiles); empty SVG if none. X positions are evenly spaced over valid attempts, Y scales raw scores by max(score, 1); line and final dot use work color, match color only when final valid score is zero. Preserve graph and status variants, not a graph of percentage itself. Click / keyboard activation opens inspector. See [PROJECT_AGENTS](PROJECT_AGENTS.md).
+now container directly beneath map, no independent panel heading. Excludes autopilot claims; empty when none. Each focusable clickable card: function name, optional source unit, agent label/color for collaboration, instruction count, attempts, score-derived percentage when best_score exists, otherwise reading (or reading · N min for elapsed whole minutes >= 1 since claimed_at), even if attempts is nonzero and none has produced a best score, raw difference score sparkline (lower score is better). js/agents.js:3–13 filters out null-score attempts (failed compiles); empty SVG if none. X positions are evenly spaced over valid attempts, Y scales raw scores by max(score, 1); line and final dot use work color, match color only when final valid score is zero. Preserve graph and status variants, not a graph of percentage itself. Click / keyboard activation opens inspector. See [PROJECT_AGENTS](PROJECT_AGENTS.md).
 
 ## 4. KPI cards
 
 ### Matched code
-pct, progress, pctSub. Byte-based percent, matched bytes / code bytes when byte total exists, linked percentage for measured fork, matched today (rolling 24h, only nonzero). Cumulative SVG step graph from dated matched functions; undated matches form initial baseline; time from earliest dated match to now/latest+1; vertical scale uses already matched volume, not total game size. Empty when total bytes zero or fewer than two dated matches. Header uses same percent.
+pct, progress, pctSub. Byte-based percent, matched bytes / code bytes when byte total exists, linked percentage for measured fork, matched today (rolling 24h, only nonzero). Cumulative SVG step graph from dated matched functions; undated matches form initial baseline; time from earliest dated match to now/latest+1; vertical scale uses already matched volume, not total game size. Empty when total bytes zero or fewer than two dated matches. Header uses same percent and denominator excluding set-aside bytes; see [PROJECT](PROJECT.md).
 
 ### Functions
 fnCount = matched / cFunctions. fnStack segments in order matched, working, tried, asm, open; nonzero only, width relative to full map size, tooltip count and category (open labelled to do). Distinct from eight-state map legend. fnSub = remaining C functions; optional tried, in progress, set aside (no C makes them), readable (renamed/typed/commented still matching), left out library count with Settings guidance.
@@ -84,4 +84,4 @@ Who matched what: board, up to 8 contributors in backend stats order, agent name
 
 Related parity: PRJ-06–23, PRJ-25–27, PRJ-32–39, AGT-03–05, SYN-02–07. Related [FUNCTION_INSPECTOR](../function-inspector/FUNCTION_INSPECTOR.md), [EXPORT_PROJECT](../project-management/EXPORT_PROJECT.md), [PROJECT_AGENTS](PROJECT_AGENTS.md), [PROJECT_SETTINGS](PROJECT_SETTINGS.md).
 
-Additional parity: PRJ-40.
+Additional parity: PRJ-40–41, PRJ-42.
