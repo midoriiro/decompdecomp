@@ -2,7 +2,7 @@
 
 Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
 
-Status: **2/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
+Status: **3/9 sections reviewed**. Remaining sections are initial drafts; runtime verification remains pending.
 
 Interfaces are reviewed one section at a time; these files are starting points, not final reports. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. Keep the parent roadmap task unchecked until the interface inventory is reviewed in full.
 
@@ -18,12 +18,13 @@ Interfaces are reviewed one section at a time; these files are starting points, 
   - [PROJECT_FUNCTIONS.md](PROJECT_FUNCTIONS.md)
   - [PROJECT_AGENTS.md](PROJECT_AGENTS.md)
   - [PROJECT_SETTINGS.md](PROJECT_SETTINGS.md)
-- [ ] **Function inspector**
+- [x] **Function inspector** — static review accepted
   - [FUNCTION_INSPECTOR.md](FUNCTION_INSPECTOR.md)
   - [FUNCTION_DIFF.md](FUNCTION_DIFF.md)
   - [FUNCTION_EDIT.md](FUNCTION_EDIT.md)
   - [FUNCTION_DEEP_PERMUTER.md](FUNCTION_DEEP_PERMUTER.md)
   - [FUNCTION_HISTORY.md](FUNCTION_HISTORY.md)
+  - [FUNCTION_SET_ASIDE.md](FUNCTION_SET_ASIDE.md)
 - [ ] **Agents and models**
   - [AGENT_LAUNCHER.md](AGENT_LAUNCHER.md)
   - [AGENTS_MODELS.md](AGENTS_MODELS.md)

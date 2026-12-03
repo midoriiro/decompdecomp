@@ -1,24 +1,20 @@
 # Function inspector — History
 
-Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
+Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Status: **reviewed static inventory; accepted for this audit section**. Runtime verification remains pending. Paths are relative to `src/decompnet/app/static/`.
 
-Status: **draft / detailed audit pending**. Initial mapping only; not a validated or exhaustive interface inventory.
+Sources: index.html:610–621; js/function.js (renderFnChart, refreshFn, noteAdd).
 
-## Source anchors
+## Compilation history
 
-index.html:607–621; js/function.js
+fnChartWrap hidden with no scores. fnChart SVG plots every compile in order; 0/50/100% grid, point for score, step line for best score to date, failure crosses below zero, exact-match point, agent colors cycle through four classes. Each point tooltip contains agent, clock time, score / byte-identical / didn't compile. fnChartNote summarizes compile count, best percentage or exact match, failures and agent names. Responsive width read when rendered, redraw on inspector expansion. No separate tabular attempt list is present in this pane.
 
-Related parity domains in [FEATURES.md](../FEATURES.md): FNC. Exact IDs to be mapped during detailed review.
+## Cross-references
 
-## Initial scope
+fnXref displays conditional calls and called by groups using d.calls and d.called_by. Each reference is a button opening the referenced function; click strips suffix beginning at + before opening. Neither group rendered when empty. These are textual links, not a graph. Preserve both directions and navigation within inspector.
 
-Attempt history, score chart, notes and add-note form. Audit rows, fields, empty states and refresh.
+## Notes
 
-## Detailed review checklist
+fnNotes groups Your notes (agent === you) and Notes from agents; no heading for empty group. Rows show author, clock time and text.
+noteText textarea and noteAdd action: note for next agents who claim function; trim and ignore empty; POST /api/note with project/function/text; clear input on success, toast and refresh; error toast on failure.
 
-- [ ] Verify all static and dynamically generated elements, labels and hierarchy.
-- [ ] Record all controls, data fields, actions and navigation entry/exit points.
-- [ ] Record conditional variants, defaults, validation, disabled/loading/empty/error states.
-- [ ] Record relevant keyboard/focus behavior and existing test references.
-- [ ] Cross-reference parity IDs and identify missing items without changing existing IDs.
-- [ ] Review findings and validate this interface before marking complete.
+Parity: FNC-31–34, FNC-39, FNC-42–43. 

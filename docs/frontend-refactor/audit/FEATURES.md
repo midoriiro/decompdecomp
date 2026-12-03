@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**392 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**400 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -96,7 +96,7 @@ Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/s
 - [ ] PRJ-26 — Display compiler-map legend counts and inferred compiler mismatch rings
 - [ ] PRJ-27 — Display hourly pace chart and conditional remaining-time estimate
 
-## 4. Functions and code inspector (38)
+## 4. Functions and code inspector (44)
 
 Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -122,15 +122,15 @@ Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`
 - [ ] FNC-20 — Compare assembly against latest attempt
 - [ ] FNC-21 — Compare assembly against best attempt
 - [ ] FNC-22 — Assembly syntax highlighting
-- [ ] FNC-23 — Fold/unfold identical instructions
+- [ ] FNC-23 — Initially fold long identical instruction runs and reveal them on click (no manual refold)
 - [ ] FNC-24 — Highlight assembly differences
 - [ ] FNC-25 — View and edit C code
 - [ ] FNC-26 — C syntax highlighting
 - [ ] FNC-27 — Copy source
 - [ ] FNC-28 — Manual compile and compare
-- [ ] FNC-29 — Manually claim function
+- [ ] FNC-29 — Retain manual function claim after a nonmatching compile attempt
 - [ ] FNC-30 — Automatically release manual claim
-- [ ] FNC-31 — Attempt history
+- [ ] FNC-31 — Display compile attempt history as chart points with tooltips
 - [ ] FNC-32 — Matching score history chart
 - [ ] FNC-33 — View notes
 - [ ] FNC-34 — Add notes
@@ -138,8 +138,14 @@ Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`
 - [ ] FNC-36 — Sort function table by each sortable column and reverse direction
 - [ ] FNC-37 — Display last improved and last checked separately, including exact timestamp tooltips
 - [ ] FNC-38 — Refresh relative function dates without replacing rows
+- [ ] FNC-39 — Navigate calls and called-by cross-references from History
+- [ ] FNC-40 — Display source origin and initialize missing C editor content
+- [ ] FNC-41 — Preserve dirty editor text on refresh, support indentation and compile keyboard shortcuts
+- [ ] FNC-42 — Distinguish user notes from agent notes
+- [ ] FNC-43 — Display compile failure markers and best-so-far history line
+- [ ] FNC-44 — Prompt for optional set-aside reason with default and cancellation
 
-## 5. Deep Permuter (11)
+## 5. Deep Permuter (13)
 
 Sources: deep-permuter.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -154,6 +160,8 @@ Sources: deep-permuter.js, index.html (under `src/decompnet/app/static/`, JS und
 - [ ] DPM-09 — Reconnect to existing search
 - [ ] DPM-10 — Keep results isolated per function
 - [ ] DPM-11 — Display verified improvements
+- [ ] DPM-12 — Gate local search on eligibility and lock controls while active
+- [ ] DPM-13 — Display search timing, gain, candidate budget and skipped repeats with phase-specific status
 
 ## 6. Agents and sessions (32)
 
