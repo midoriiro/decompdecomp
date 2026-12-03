@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**461 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**473 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -271,7 +271,7 @@ Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `j
 - [ ] STR-19 — Dismiss proposed boundary
 - [ ] STR-20 — Enable/disable autopilot
 
-## 9. Compilers and compilation profiles (41)
+## 9. Compilers and compilation profiles (51)
 
 Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -316,6 +316,16 @@ Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/dec
 - [ ] CMP-39 — Apply verified matches
 - [ ] CMP-40 — Navigate to affected functions
 - [ ] CMP-41 — Recheck configurations
+- [ ] CMP-42 — Show mutually exclusive search scope options and dynamic summary
+- [ ] CMP-43 — Show eligibility, function queue and current combination progress, saved/best scores and phase-specific status
+- [ ] CMP-44 — Reconnect comparison job and retain partial results on stop or failure
+- [ ] CMP-45 — Move only verified exact matches to default in inline profile cleanup and report busy/shared-address skips
+- [ ] CMP-46 — Replace default profile while preserving necessary overrides and rescoring saved attempts
+- [ ] CMP-47 — Show compatibility verdicts including empty population and stale input cases
+- [ ] CMP-48 — Recheck selected nonmatches before saving exact matches and report skipped busy functions
+- [ ] CMP-49 — Limit displayed alternative candidates and gate apply on score improvement or exactness
+- [ ] CMP-50 — Preserve result sort, expanded rows and scroll during refresh
+- [ ] CMP-51 — Apply all eligible improvements across filters and continue after individual errors
 
 ## 10. Project settings, saves and export (25)
 
@@ -474,7 +484,7 @@ Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under 
 - [ ] MCP-27 — Show one-time bearer configuration and copyable client instructions
 - [ ] MCP-28 — Display local MCP server transport, port and copyable URL
 
-## 15. Toolchain management (19)
+## 15. Toolchain management (21)
 
 Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -497,6 +507,8 @@ Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS un
 - [ ] TLS-17 — Display local build, verification and abbreviated path with full path tooltip
 - [ ] TLS-18 — Register local copies through inline focused form with consent, validation and job feedback
 - [ ] TLS-19 — Show conditional Linux runner card by category with readiness reason
+- [ ] TLS-20 — Distinguish single installation dialog, bulk notification flow and import-time installation
+- [ ] TLS-21 — Report bulk compiler draft-test results after installation
 
 ## 16. Global settings and updates (25)
 
