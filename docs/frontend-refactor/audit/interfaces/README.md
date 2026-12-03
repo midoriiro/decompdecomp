@@ -2,7 +2,7 @@
 
 Baseline: `c01ee8ab3a0743258765d9c5e98118643ab9cd3b` (main). Paths below are relative to `src/decompnet/app/static/`.
 
-Status: **9/9 sections reviewed**. All sections statically reviewed; reverse coverage and regression-test review corrections integrated (64 interface reports). Runtime verification remains pending.
+Status: **9/9 sections reviewed**. All sections statically reviewed; reverse coverage and regression-test review corrections integrated (65 interface reports). Runtime verification remains pending.
 
 Interfaces are reviewed one section at a time. Individual interface files contain interface documentation only; review progress and checklists belong in this index, FEATURES.md and ROADMAP.md, not individual reports. The nine subdirectories correspond to the nine reviewed sections. This split is documentation organization, not a proposed React component hierarchy. Read [FILES.md](../FILES.md), [FEATURES.md](../FEATURES.md) and [ROADMAP.md](../../ROADMAP.md) before review. Refine or split files if more interfaces are found. The static interface inventory is complete; runtime verification remains pending.
 
@@ -57,6 +57,7 @@ Interfaces are reviewed one section at a time. Individual interface files contai
   - [ROOM_COVER.md](collaboration-and-forks/ROOM_COVER.md)
   - [COLLABORATION_GUEST.md](collaboration-and-forks/COLLABORATION_GUEST.md)
   - [FORK_MANUAL_SETUP.md](collaboration-and-forks/FORK_MANUAL_SETUP.md)
+  - [ROOM_INVITE_LANDING.md](collaboration-and-forks/ROOM_INVITE_LANDING.md)
 - [x] **Compilers** — static review accepted
   - [COMPILER_PROFILE_TEST.md](compilers/COMPILER_PROFILE_TEST.md)
   - [COMPILER_RESULTS.md](compilers/COMPILER_RESULTS.md)
@@ -82,4 +83,4 @@ Interfaces are reviewed one section at a time. Individual interface files contai
   - [BROWSER_PAIRING.md](application/BROWSER_PAIRING.md)
   - [LEGACY_BROWSER_PAGES.md](application/LEGACY_BROWSER_PAGES.md)
 
-Native interfaces and server-rendered browser compatibility/pairing pages are documented as retained integration boundaries, not part of the React rewrite. Packaging and runtime verification remain separate audit tasks.
+Native interfaces and server-rendered browser compatibility/pairing and room invitation pages are documented as retained integration boundaries, not part of the React rewrite. Packaging and runtime verification remain separate audit tasks.

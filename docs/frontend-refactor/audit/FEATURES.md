@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**525 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**526 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (44)
 
@@ -398,7 +398,7 @@ Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS
 - [ ] PST-25 — Preserve save form per project and ignore results for departed project
 - [ ] PST-26 — Explain scope without-source, unanalysed and assembly distinctions and display code size and folder metadata
 
-## 11. Collaboration (29)
+## 11. Collaboration (30)
 
 Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -431,6 +431,7 @@ Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/
 - [ ] COL-27 — Refresh host/guest room panels at distinct intervals and preserve focused input
 - [ ] COL-28 — Validate invitation shape and participant name with contextual feedback
 - [ ] COL-29 — Cover guest project during waiting, exclusion and synchronization, then refresh map
+- [ ] COL-30 — Display public room address and invite-link landing page with instructions and upstream application link (retained server page)
 
 ## 12. Community projects and forks (22)
 

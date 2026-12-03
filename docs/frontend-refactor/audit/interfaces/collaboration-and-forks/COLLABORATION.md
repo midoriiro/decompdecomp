@@ -29,3 +29,5 @@ Copyable link labelled Invite link or The room's address based on visibility; mo
 POST /api/collab/manage: approve, decline, remove, settings, rotate; refresh host data, errors toast. Remove native confirm warns agents stop working with room; New invite link native confirm explains existing members stay and old invitations for new members cease working. Stop sharing POST /api/collab/stop directly, no explicit confirmation in inspected handler; rerender host. Host refresh every 5s while team open; skip focused input, rerender only when returned info sharing; clear interval when closed. No unrelated changes proposed.
 
 Parity: COL-01–15, COL-24–27.
+
+Opening the room address or invite link in a browser displays the separate [ROOM_INVITE_LANDING](ROOM_INVITE_LANDING.md) page. Additional parity: COL-30.

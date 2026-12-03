@@ -19,3 +19,5 @@ Entry New project > Join a team's room, home or unready fork team panel. Explain
 Input/change revalidates. Start checks again; beginWork disables inputs and Join, clears error. POST /api/collab/join query encoded link/name/path/confirmed=1, empty blob, no game upload. Follow job; close only if same log, loadNav, route to result slug, Joined the room toast. Error log, restore controls and revalidate. See [ROOM_COVER](ROOM_COVER.md).
 
 Parity: COL-16–19, COL-24, COL-28.
+
+Opening the room address or invite link in a browser displays the separate [ROOM_INVITE_LANDING](ROOM_INVITE_LANDING.md) page. Additional parity: COL-30.
