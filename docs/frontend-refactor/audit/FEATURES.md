@@ -2,7 +2,7 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**416 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**428 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
 ## 1. Navigation and cross-cutting features (21)
 
@@ -64,7 +64,7 @@ Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS 
 - [ ] IMP-28 — Detect and remove missing-project records
 - [ ] IMP-29 — Notice for migration of old MCP configurations
 
-## 3. Projects, progress and maps (27)
+## 3. Projects, progress and maps (39)
 
 Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -95,6 +95,18 @@ Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/s
 - [ ] PRJ-25 — Display active function claim cards with score sparkline, attempts and reading duration
 - [ ] PRJ-26 — Display compiler-map legend counts and inferred compiler mismatch rings
 - [ ] PRJ-27 — Display hourly pace chart and conditional remaining-time estimate
+- [ ] PRJ-28 — Show conditional project identity chips and compiler flags tooltip
+- [ ] PRJ-29 — Distinguish total working-agent indicator from local-session Start/Add agents label
+- [ ] PRJ-30 — Show conditional readable/linked/compile/rolling-24-hour header statistics and distinct tab counts
+- [ ] PRJ-31 — Preserve sticky responsive project header, wrapping actions and launcher positioning
+- [ ] PRJ-32 — Flash newly matched map cells and outline selected function
+- [ ] PRJ-33 — Adapt map cell geometry and device resolution; cache stable cells and animate active cells efficiently
+- [ ] PRJ-34 — Link compiler-map explanation to project Settings
+- [ ] PRJ-35 — Display cumulative matched-byte step graph scaled to matched volume
+- [ ] PRJ-36 — Display conditional project next-step checklist and fork measurement job
+- [ ] PRJ-37 — Show pending compiler suggestion count and context-sensitive Settings link
+- [ ] PRJ-38 — Display distinct autopilot, twins and automatic permuter phases and result variants
+- [ ] PRJ-39 — Preserve recent matches and contributor list limits, ordering and empty states
 
 ## 4. Functions and code inspector (44)
 

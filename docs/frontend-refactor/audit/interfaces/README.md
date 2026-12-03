@@ -12,7 +12,7 @@ Interfaces are reviewed one section at a time; these files are starting points, 
   - [SHELL.md](SHELL.md)
   - [HOME.md](HOME.md)
   - [PUBLIC_DECOMPS.md](PUBLIC_DECOMPS.md)
-- [x] **Project** — static review accepted
+- [x] **Project** — static review accepted; header and Overview second pass integrated
   - [PROJECT.md](PROJECT.md)
   - [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md)
   - [PROJECT_FUNCTIONS.md](PROJECT_FUNCTIONS.md)
