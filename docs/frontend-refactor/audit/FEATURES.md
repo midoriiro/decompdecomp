@@ -2,9 +2,9 @@
 
 Baseline: `737588cad2414e44d5d95a40486f1dba4f9e4218` (main). Static inspection of HTML, JS declarations, event handlers, dynamic controls and API references. This is the initial detailed parity reference; runtime behavior, backend-driven controls and edge cases remain to be verified in subsequent audits. No application execution or tests were performed.
 
-**386 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
+**530 parity items across 17 domains.** Items include user-visible features and automatic behavior; some cross-cutting behavior intentionally appears in multiple contexts. Unchecked means not yet verified in the replacement React frontend, not absent from the existing GUI. Keep identifiers stable; append new identifiers when missing behavior is discovered. Reference IDs in migration PRs and Vitest/Playwright tests. Check an item only when its applicable behavior has been migrated and verified. Do not infer backend changes from this list.
 
-## 1. Navigation and cross-cutting features (21)
+## 1. Navigation and cross-cutting features (44)
 
 Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -29,8 +29,31 @@ Sources: base.js, sidebar.js, index.html, steering.js (under `src/decompnet/app/
 - [ ] NAV-19 — Keyboard shortcuts and focus management
 - [ ] NAV-20 — Confirm closing while work is active
 - [ ] NAV-21 — Track asynchronous jobs and errors
+- [ ] NAV-22 — Initialize notification cursor without replaying historical events as live news
+- [ ] NAV-23 — Group project events within 30 seconds and merge autopilot summaries
+- [ ] NAV-24 — Expand grouped match links and persist cleared notification history
+- [ ] NAV-25 — Preserve ordinary and event toast duration, limits and live grouping
+- [ ] NAV-26 — Reposition toasts around launcher and drawers
+- [ ] NAV-27 — Restore drawer focus and preserve Escape priority and scroll lock
+- [ ] NAV-28 — Distinguish native window close from explicit quit with tray guidance
+- [ ] NAV-29 — Restore initial disabled control states after jobs and guard replaced panels
+- [ ] NAV-30 — Show persistent job error summary, deduplicated log details and copy log action
+- [ ] NAV-31 — Open prefilled issue and copy version/source/system/page and recent log separately
+- [ ] NAV-32 — Native window caption controls, drag, resize, snap and DPI behavior (retained native integration)
+- [ ] NAV-33 — Synchronize native caption colors with page/system theme
+- [ ] NAV-34 — Preserve native window dimensions, external links and renderer failure recovery (retained host)
+- [ ] NAV-35 — Preserve macOS native application, Edit and View menus (retained host)
+- [ ] NAV-36 — Open/present window from tray menu and activation (retained host)
+- [ ] NAV-37 — Quit from tray and support reopening without tray (retained host)
+- [ ] NAV-38 — Preserve native prompt, confirm and file/download picker cancellation semantics
+- [ ] NAV-39 — Disable path picker while pending, fill returned path and dispatch input only on selection
+- [ ] NAV-40 — Display platform-specific startup dependency errors before page load (retained host)
+- [ ] NAV-41 — Display server-rendered unpaired browser instructions in serve mode (retained server page)
+- [ ] NAV-42 — Preserve one-time browser pairing, expiry, error and host/port-specific session semantics (retained server behavior)
+- [ ] NAV-43 — Display historical browser compatibility pages for desktop-only instances (retained server pages)
+- [ ] NAV-44 — Preserve path-returning platform picker and empty-path cancellation or timeout behavior
 
-## 2. Project creation and import (29)
+## 2. Project creation and import (36)
 
 Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -63,8 +86,15 @@ Sources: home.js, project.js, index.html (under `src/decompnet/app/static/`, JS 
 - [ ] IMP-27 — Track and cancel restoration
 - [ ] IMP-28 — Detect and remove missing-project records
 - [ ] IMP-29 — Notice for migration of old MCP configurations
+- [ ] IMP-30 — Pick local game file or folder using native chooser and preserve path input on cancellation
+- [ ] IMP-31 — Retain restore form and reconnect to an existing restore job
+- [ ] IMP-32 — Cancel restore even before job ID arrives and resume polling after failure
+- [ ] IMP-33 — Report restored matches and matches lost, then open restored project
+- [ ] IMP-34 — Default optional missing-compiler installation to checked only for nonproprietary tools; keep pack consent independent
+- [ ] IMP-35 — Display existing Xbox LTCG import choices with detection default
+- [ ] IMP-36 — Detect PC compiler pack from Rich Header or linker and filter architecture even on early drop
 
-## 3. Projects, progress and maps (24)
+## 3. Projects, progress and maps (42)
 
 Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -92,8 +122,26 @@ Sources: project.js, map.js, steering.js, index.html (under `src/decompnet/app/s
 - [ ] PRJ-22 — Incrementally update map after compile attempts
 - [ ] PRJ-23 — Refresh map colors on theme change
 - [ ] PRJ-24 — Handle missing project directory
+- [ ] PRJ-25 — Display active function claim cards with score sparkline, attempts and reading duration
+- [ ] PRJ-26 — Display compiler-map legend counts and inferred compiler mismatch rings
+- [ ] PRJ-27 — Display hourly pace chart and conditional remaining-time estimate
+- [ ] PRJ-28 — Show conditional project identity chips and compiler flags tooltip
+- [ ] PRJ-29 — Distinguish total working-agent indicator from local-session Start/Add agents label
+- [ ] PRJ-30 — Show conditional readable/linked/compile/rolling-24-hour header statistics and distinct tab counts
+- [ ] PRJ-31 — Preserve sticky responsive project header, wrapping actions and launcher positioning
+- [ ] PRJ-32 — Flash newly matched map cells and outline selected function
+- [ ] PRJ-33 — Adapt map cell geometry and device resolution; cache stable cells and animate active cells efficiently
+- [ ] PRJ-34 — Link compiler-map explanation to project Settings
+- [ ] PRJ-35 — Display cumulative matched-byte step graph scaled to matched volume
+- [ ] PRJ-36 — Display conditional project next-step checklist and fork measurement job
+- [ ] PRJ-37 — Show pending compiler suggestion count and context-sensitive Settings link
+- [ ] PRJ-38 — Display distinct autopilot, twins and automatic permuter phases and result variants
+- [ ] PRJ-39 — Preserve recent matches and contributor list limits, ordering and empty states
+- [ ] PRJ-40 — Exclude failed attempts from raw-score sparkline and color final zero score as match
+- [ ] PRJ-41 — Calculate project progress using code bytes and C function counts excluding set-aside code; preserve percent precision
+- [ ] PRJ-42 — Show reading duration when active claim has no best score, including attempted claims without a best
 
-## 4. Functions and code inspector (35)
+## 4. Functions and code inspector (48)
 
 Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -119,21 +167,34 @@ Sources: function.js, steering.js, index.html (under `src/decompnet/app/static/`
 - [ ] FNC-20 — Compare assembly against latest attempt
 - [ ] FNC-21 — Compare assembly against best attempt
 - [ ] FNC-22 — Assembly syntax highlighting
-- [ ] FNC-23 — Fold/unfold identical instructions
+- [ ] FNC-23 — Initially fold long identical instruction runs and reveal them on click (no manual refold)
 - [ ] FNC-24 — Highlight assembly differences
 - [ ] FNC-25 — View and edit C code
 - [ ] FNC-26 — C syntax highlighting
 - [ ] FNC-27 — Copy source
 - [ ] FNC-28 — Manual compile and compare
-- [ ] FNC-29 — Manually claim function
+- [ ] FNC-29 — Retain manual function claim after a nonmatching compile attempt
 - [ ] FNC-30 — Automatically release manual claim
-- [ ] FNC-31 — Attempt history
+- [ ] FNC-31 — Display compile attempt history as chart points with tooltips
 - [ ] FNC-32 — Matching score history chart
 - [ ] FNC-33 — View notes
 - [ ] FNC-34 — Add notes
 - [ ] FNC-35 — Refresh function information while agents work
+- [ ] FNC-36 — Sort function table by each sortable column and reverse direction
+- [ ] FNC-37 — Display last improved and last checked separately, including exact timestamp tooltips
+- [ ] FNC-38 — Refresh relative function dates without replacing rows
+- [ ] FNC-39 — Navigate calls and called-by cross-references from History
+- [ ] FNC-40 — Display source origin and initialize missing C editor content
+- [ ] FNC-41 — Preserve dirty editor text on refresh, support indentation and compile keyboard shortcuts
+- [ ] FNC-42 — Distinguish user notes from agent notes
+- [ ] FNC-43 — Display compile failure markers and best-so-far history line
+- [ ] FNC-44 — Prompt for optional set-aside reason with default and cancellation
+- [ ] FNC-45 — Search ROM segments only after no name/address hit; include source file directly for forks
+- [ ] FNC-46 — Preserve 200 initial rows, 500 more, missing dates and status ordering
+- [ ] FNC-47 — Preserve raw-score percentage formula and floor display precision without rounding nonmatches to 100%; keep server-supplied diff and fork values distinct
+- [ ] FNC-48 — Distinguish no best from zero score and preserve full hexadecimal addresses above 32 bits
 
-## 5. Deep Permuter (11)
+## 5. Deep Permuter (13)
 
 Sources: deep-permuter.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -148,8 +209,10 @@ Sources: deep-permuter.js, index.html (under `src/decompnet/app/static/`, JS und
 - [ ] DPM-09 — Reconnect to existing search
 - [ ] DPM-10 — Keep results isolated per function
 - [ ] DPM-11 — Display verified improvements
+- [ ] DPM-12 — Gate local search on eligibility and lock controls while active
+- [ ] DPM-13 — Display search timing, gain, candidate budget and skipped repeats with phase-specific status
 
-## 6. Agents and sessions (32)
+## 6. Agents and sessions (34)
 
 Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -185,8 +248,10 @@ Sources: agents.js, project.js, index.html (under `src/decompnet/app/static/`, J
 - [ ] AGT-30 — Activity charts
 - [ ] AGT-31 — Access per-agent prompt settings
 - [ ] AGT-32 — Access per-agent tool settings
+- [ ] AGT-33 — Display grouped activity variants including failed last compile and match by another agent
+- [ ] AGT-34 — Preserve polishing tag, log formatting and remote computer empty/away states
 
-## 7. Agent launcher (21)
+## 7. Agent launcher (26)
 
 Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -211,8 +276,13 @@ Sources: agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] LCH-19 — Validate launch parameters and limits
 - [ ] LCH-20 — Launch multiple agents concurrently
 - [ ] LCH-21 — Display launch errors
+- [ ] LCH-22 — Offer polishing only when at least half of counted C functions match
+- [ ] LCH-23 — Remember up to eight recent CLI models and restore launcher selection
+- [ ] LCH-24 — Preserve model choices when switching agent kinds
+- [ ] LCH-25 — Distinguish model multiplication from endpoint distribution and enforce launch limits
+- [ ] LCH-26 — Retain selected account across provider changes but omit it for unsupported agents or default sign-in
 
-## 8. Decompilation steering (20)
+## 8. Decompilation steering (22)
 
 Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -236,8 +306,10 @@ Sources: steering.js, index.html (under `src/decompnet/app/static/`, JS under `j
 - [ ] STR-18 — Apply proposed boundary
 - [ ] STR-19 — Dismiss proposed boundary
 - [ ] STR-20 — Enable/disable autopilot
+- [ ] STR-21 — Distinguish single-model, agreed and accepted knowledge; count agreed only
+- [ ] STR-22 — Display proposed function end, cut bytes, reason and remaining bytes; separate compiler suggestions from general suggestions
 
-## 9. Compilers and compilation profiles (41)
+## 9. Compilers and compilation profiles (57)
 
 Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -282,13 +354,29 @@ Sources: steering.js, compiler-groups.js, project.js, index.html (under `src/dec
 - [ ] CMP-39 — Apply verified matches
 - [ ] CMP-40 — Navigate to affected functions
 - [ ] CMP-41 — Recheck configurations
+- [ ] CMP-42 — Show mutually exclusive search scope options and dynamic summary
+- [ ] CMP-43 — Show eligibility, function queue and current combination progress, saved/best scores and phase-specific status
+- [ ] CMP-44 — Reconnect comparison job and retain partial results on stop or failure
+- [ ] CMP-45 — Move only verified exact matches to default in inline profile cleanup and report busy/shared-address skips
+- [ ] CMP-46 — Replace default profile while preserving necessary overrides and rescoring saved attempts
+- [ ] CMP-47 — Show compatibility verdicts including empty population and stale input cases
+- [ ] CMP-48 — Recheck selected nonmatches before saving exact matches and report skipped busy functions
+- [ ] CMP-49 — Limit displayed alternative candidates and gate apply on score improvement or exactness
+- [ ] CMP-50 — Preserve result sort, expanded rows and scroll during refresh
+- [ ] CMP-51 — Apply all eligible improvements across filters and continue after individual errors
+- [ ] CMP-52 — Display exact verification labels and fallback reasons, default/family badges and empty profile list variants
+- [ ] CMP-53 — Display temporary removed ranges and restore compiler without restoring reopened matches
+- [ ] CMP-54 — Show survey phase, alternate compiler stretches and latest twenty checks
+- [ ] CMP-55 — Refresh compiler checks with summary polling and cached function lists; clear flags when compiler changes
+- [ ] CMP-56 — Close profile menu and restore summary focus on action or Escape
+- [ ] CMP-57 — Report switched fork source files and those retaining prior compiler to preserve matches
 
-## 10. Project settings, saves and export (17)
+## 10. Project settings, saves and export (26)
 
 Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
 - [ ] PST-01 — Limit scope to game's own code
-- [ ] PST-02 — Extend scope to whole program
+- [ ] PST-02 — Extend scope to whole program, automatically analysing previously unanalysed code when available while preserving existing matches, notes and names
 - [ ] PST-03 — Analyze unanalysed functions
 - [ ] PST-04 — Reimport game
 - [ ] PST-05 — Recheck existing functions
@@ -301,11 +389,20 @@ Sources: steering.js, home.js, project.js (under `src/decompnet/app/static/`, JS
 - [ ] PST-12 — Confirm deletion
 - [ ] PST-13 — Export source code
 - [ ] PST-14 — Track export
-- [ ] PST-15 — Open exported folder
+- [ ] PST-15 — Open project folder from source/export dialog
 - [ ] PST-16 — Measure matches with objdiff for forks
 - [ ] PST-17 — Rebuild and compare game for supported projects
+- [ ] PST-18 — Display prior export time, path, C function counts and new matches since export
+- [ ] PST-19 — Distinguish successful export from identical rebuild and show last diagnostic
+- [ ] PST-20 — Copy rebuild command after identical export
+- [ ] PST-21 — Notify export outcome after dialog closes
+- [ ] PST-22 — Display fork source origin and rebuild comparison including end-padding variant
+- [ ] PST-23 — Reimport via native file picker and confirmation, with progress and retained-match result
+- [ ] PST-24 — Save closest unmatched attempts for forks separately from normal progress
+- [ ] PST-25 — Preserve save form per project and ignore results for departed project
+- [ ] PST-26 — Explain scope without-source, unanalysed and assembly distinctions and display code size and folder metadata
 
-## 11. Collaboration (24)
+## 11. Collaboration (30)
 
 Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -333,19 +430,25 @@ Sources: project.js, agents.js (under `src/decompnet/app/static/`, JS under `js/
 - [ ] COL-22 — Leave room
 - [ ] COL-23 — View remote agents
 - [ ] COL-24 — Handle collaboration errors
+- [ ] COL-25 — Restore previously shared room while keeping members and distinguish tunnel/address restart behavior
+- [ ] COL-26 — Display member online state, agent names, matched counts and up to three working functions
+- [ ] COL-27 — Refresh host/guest room panels at distinct intervals and preserve focused input
+- [ ] COL-28 — Validate invitation shape and participant name with contextual feedback
+- [ ] COL-29 — Cover guest project during waiting, exclusion and synchronization, then refresh map
+- [ ] COL-30 — Display public room address and invite-link landing page with instructions and upstream application link (retained server page)
 
-## 12. Community projects and forks (16)
+## 12. Community projects and forks (22)
 
 Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 
-- [ ] FRK-01 — Public decompilation catalog
-- [ ] FRK-02 — Import from GitHub URL
+- [ ] FRK-01 — Public decompilation repository-entry page (no browsable catalog in the current GUI)
+- [ ] FRK-02 — Import from supported HTTPS Git repository URL
 - [ ] FRK-03 — Inspect repository
 - [ ] FRK-04 — Display project's AI policy
 - [ ] FRK-05 — Confirm fork conditions
 - [ ] FRK-06 — Create local fork
 - [ ] FRK-07 — Identify required files
-- [ ] FRK-08 — Select or upload game
+- [ ] FRK-08 — Select local game file for fork setup
 - [ ] FRK-09 — Use local path
 - [ ] FRK-10 — Search ROM library
 - [ ] FRK-11 — Set up and build project
@@ -354,8 +457,14 @@ Sources: project.js (under `src/decompnet/app/static/`, JS under `js/`).
 - [ ] FRK-14 — Retry project check
 - [ ] FRK-15 — Create source files for uncovered functions
 - [ ] FRK-16 — Initial progress measurement with objdiff
+- [ ] FRK-17 — Validate supported HTTPS repository address formats with contextual reasons
+- [ ] FRK-18 — Distinguish loading, missing, unreadable and AI-policy variants and conditional consent
+- [ ] FRK-19 — Display layout, version, expected path and valid original ROM hashes
+- [ ] FRK-20 — Preserve typed ROM path on library search and ignore stale search results
+- [ ] FRK-21 — Offer retry setup when verified ROM already exists in project
+- [ ] FRK-22 — Provide manual setup steps, copyable terminal command and optional README excerpt
 
-## 13. Agent and model configuration (24)
+## 13. Agent and model configuration (30)
 
 Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -383,8 +492,14 @@ Sources: pages.js, agents.js (under `src/decompnet/app/static/`, JS under `js/`)
 - [ ] MDL-22 — Configure endpoint name
 - [ ] MDL-23 — Configure context size
 - [ ] MDL-24 — Configure maximum concurrent sessions
+- [ ] MDL-25 — Show removed accounts' recorded usage
+- [ ] MDL-26 — Copy account-specific sign-in command and retain login files on removal
+- [ ] MDL-27 — Show application version, default model, offered models and prerequisite variants
+- [ ] MDL-28 — Populate model and API address when changing provider preset
+- [ ] MDL-29 — Display eight existing API provider presets and distinct global/compact form defaults
+- [ ] MDL-30 — Refresh agent detection at 1.5-second intervals and rerender when complete
 
-## 14. Prompts, tools and MCP (20)
+## 14. Prompts, tools and MCP (31)
 
 Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -408,8 +523,19 @@ Sources: prompt-settings.js, tool-settings.js, tool-catalog.js, pages.js (under 
 - [ ] MCP-18 — View existing connections
 - [ ] MCP-19 — Refresh manual connections
 - [ ] MCP-20 — View tools available for connection
+- [ ] MCP-21 — Restore built-in or global prompt defaults
+- [ ] MCP-22 — Show placeholder guidance and disable inherited prompt editing
+- [ ] MCP-23 — Apply tool presets per scope
+- [ ] MCP-24 — Display enabled tool count and definition character totals
+- [ ] MCP-25 — Display per-task call counts and tool parameter details
+- [ ] MCP-26 — Revoke manual MCP connection
+- [ ] MCP-27 — Show one-time bearer configuration and copyable client instructions
+- [ ] MCP-28 — Display local MCP server transport, port and copyable URL
+- [ ] MCP-29 — Enumerate all four global prompt fields and two task-specific per-agent fields
+- [ ] MCP-30 — Validate prompt length, allowed placeholders and literal instruction text
+- [ ] MCP-31 — Expose the four named tool presets and protect five mandatory tools
 
-## 15. Toolchain management (14)
+## 15. Toolchain management (21)
 
 Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -427,8 +553,15 @@ Sources: pages.js, project.js, home.js (under `src/decompnet/app/static/`, JS un
 - [ ] TLS-12 — Remove registered installation
 - [ ] TLS-13 — Prepare Linux VM
 - [ ] TLS-14 — Check Linux runner
+- [ ] TLS-15 — Display proprietary, platform and Linux VM toolchain metadata
+- [ ] TLS-16 — Offer Install again for changed uninstalled packages and show unsupported state
+- [ ] TLS-17 — Display local build, verification and abbreviated path with full path tooltip
+- [ ] TLS-18 — Register local copies through inline focused form with consent, validation and job feedback
+- [ ] TLS-19 — Show conditional Linux runner card by category with readiness reason
+- [ ] TLS-20 — Distinguish single installation dialog, bulk notification flow and import-time installation
+- [ ] TLS-21 — Report bulk compiler draft-test results after installation
 
-## 16. Global settings and updates (20)
+## 16. Global settings and updates (31)
 
 Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS under `js/`).
 
@@ -452,6 +585,17 @@ Sources: pages.js, base.js, index.html (under `src/decompnet/app/static/`, JS un
 - [ ] SET-18 — Display update status
 - [ ] SET-19 — Restart application
 - [ ] SET-20 — Quit application
+- [ ] SET-21 — Display and copy global project storage path
+- [ ] SET-22 — Honor system theme and optional launcher system-theme override
+- [ ] SET-23 — Display host platform, license, attribution and source links
+- [ ] SET-24 — Hide update controls for development copies and show git pull guidance
+- [ ] SET-25 — Display update source and short branch commit, manual-check status and conditional update action
+- [ ] SET-26 — Show release or branch update details, optional notes/link and applicability reason
+- [ ] SET-27 — Persist per-version/commit update deferral separately from ordinary dismissal
+- [ ] SET-28 — Reconnect active update and reload only after version or build changes
+- [ ] SET-29 — Show update installation and restart timeout failures
+- [ ] SET-30 — Stop timers and display stopped overlay after explicit quit
+- [ ] SET-31 — Distinguish frontend polling and backend update watcher cadence; auto-update busy condition includes starting/working helpers only
 
 ## 17. Synchronization and automatic behavior (17)
 
